@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" style="background:#f8f9fa">
+  <text x="200" y="18" font-size="14" fill="#4a90d9" text-anchor="middle" font-weight="bold">三体式</text>
+  <line x1="50" y1="190" x2="350" y2="190" stroke="#cbd5e0" stroke-width="2"/>
+  <!-- Body in santi stance -->
+  <circle cx="220" cy="50" r="14" fill="#4a90d9"/>
+  <line x1="220" y1="64" x2="215" y2="130" stroke="#4a90d9" stroke-width="3"/>
+  <!-- Back leg (weight bearing) -->
+  <line x1="215" y1="130" x2="250" y2="165" stroke="#4a90d9" stroke-width="4"/>
+  <line x1="250" y1="165" x2="255" y2="190" stroke="#4a90d9" stroke-width="3"/>
+  <!-- Front leg (light) -->
+  <line x1="215" y1="130" x2="165" y2="170" stroke="#4a90d9" stroke-width="2"/>
+  <line x1="165" y1="170" x2="155" y2="190" stroke="#4a90d9" stroke-width="2" stroke-dasharray="4,3"/>
+  <!-- Front arm extended -->
+  <line x1="215" y1="85" x2="160" y2="75" stroke="#27ae60" stroke-width="3"/>
+  <line x1="160" y1="75" x2="130" y2="70" stroke="#27ae60" stroke-width="3"/>
+  <circle cx="127" cy="69" r="4" fill="#27ae60"/>
+  <!-- Back arm at ribs -->
+  <line x1="215" y1="85" x2="240" y2="110" stroke="#4a90d9" stroke-width="3"/>
+  <!-- Annotations -->
+  <text x="105" y="62" font-size="10" fill="#27ae60">前手虎口圆撑</text>
+  <text x="270" y="110" font-size="10" fill="#4a90d9">后手护肋</text>
+  <text x="265" y="155" font-size="10" fill="#e74c3c">后七</text>
+  <text x="120" y="168" font-size="10" fill="#f39c12">前三</text>
+  <text x="200" y="207" font-size="10" fill="#7f8c8d" text-anchor="middle">前三后七 · 含胸拔背 · 沉肩坠肘 · 前脚虚踩</text>
+</svg>

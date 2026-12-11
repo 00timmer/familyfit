@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" style="background:#f8f9fa">
+<text x="200" y="18" font-size="14" fill="#4a90d9" text-anchor="middle" font-weight="bold">富贵包拉伸</text>
+<circle cx="200" cy="55" r="14" fill="#4a90d9"/>
+<line x1="200" y1="69" x2="200" y2="140" stroke="#4a90d9" stroke-width="3"/>
+<line x1="200" y1="140" x2="185" y2="170" stroke="#4a90d9" stroke-width="3"/>
+<line x1="200" y1="140" x2="215" y2="170" stroke="#4a90d9" stroke-width="3"/>
+<line x1="200" y1="90" x2="175" y2="70" stroke="#4a90d9" stroke-width="3"/>
+<line x1="175" y1="70" x2="190" y2="48" stroke="#4a90d9" stroke-width="3"/>
+<line x1="200" y1="90" x2="225" y2="70" stroke="#4a90d9" stroke-width="3"/>
+<line x1="225" y1="70" x2="210" y2="48" stroke="#4a90d9" stroke-width="3"/>
+<circle cx="205" cy="68" r="8" fill="#e74c3c" opacity="0.3"/>
+<text x="240" y="68" font-size="10" fill="#e74c3c">富贵包位置</text>
+<path d="M200 42 L200 32" stroke="#27ae60" stroke-width="2"/><polygon points="196,32 200,24 204,32" fill="#27ae60"/>
+<text x="200" y="178" font-size="10" fill="#7f8c8d" text-anchor="middle">双手交叉放脑后，下巴收紧向下</text>
+</svg>

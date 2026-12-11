@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>FamilyFit</title>
+<style>
+:root{--pri:#4A90D9;--pri-d:#3570B0;--acc:#FF6B35;--ok:#27AE60;--warn:#F39C12;--err:#E74C3C;--bg:#F5F7FA;--card:#FFF;--txt:#2C3E50;--txt2:#7F8C8D;--bdr:#E8ECF0;--sh:0 2px 8px rgba(0,0,0,.08);--r:12px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;padding-top:var(--st);padding-bottom:calc(60px + var(--sb));overflow-x:hidden}
+body.modal-open{overflow:hidden;position:fixed;width:100%}
+.bnav{position:fixed;bottom:0;left:0;right:0;background:var(--card);display:flex;border-top:1px solid var(--bdr);padding-bottom:var(--sb);z-index:100}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 0;font-size:10px;color:var(--txt2);cursor:pointer}.ni.act{color:var(--pri)}.ni .ic{font-size:20px;margin-bottom:2px}
+.pg{display:none;padding:16px}.pg.act{display:block}
+.hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.ttl{font-size:22px;font-weight:700}
+.badge{display:flex;align-items:center;gap:6px;background:var(--pri);color:#fff;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer}
+.cd{background:var(--card);border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.ct{font-size:16px;font-weight:700;margin-bottom:8px}
+.hero{background:linear-gradient(135deg,var(--pri),var(--pri-d));color:#fff;border-radius:var(--r);padding:20px;margin-bottom:16px}
+.hero .gr{font-size:14px;opacity:.9}.hero .pt{font-size:20px;font-weight:700;margin:6px 0}.hero .pm{font-size:13px;opacity:.8}
+.hero .sbtn{display:inline-block;margin-top:12px;background:rgba(255,255,255,.25);color:#fff;padding:10px 24px;border-radius:8px;font-weight:600;cursor:pointer;border:none;font-size:14px}
+.ei{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bdr);cursor:pointer}.ei:last-child{border-bottom:none}
+.en{width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.eif{flex:1}.enm{font-size:15px;font-weight:600}.edt{font-size:12px;color:var(--txt2);margin-top:2px}
+.ebg{font-size:10px;padding:2px 8px;border-radius:10px;background:#EBF5FB;color:var(--pri);font-weight:600}.ebg.core{background:#E8F8F5;color:var(--ok)}
+.mo{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:200;justify-content:center;align-items:flex-end}.mo.show{display:flex}
+.mc{background:var(--card);width:100%;max-width:500px;border-radius:16px 16px 0 0;padding:24px;padding-bottom:calc(24px + var(--sb));max-height:85vh;overflow-y:auto}
+.mt{font-size:18px;font-weight:700;margin-bottom:16px;text-align:center}
+.mopt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:10px;margin-bottom:8px;cursor:pointer}.mopt:active{background:#F0F4F8}.mopt.sel{background:#EBF5FB;border:2px solid var(--pri)}
+.mav{font-size:32px}.mn{font-size:16px;font-weight:600}.mg{font-size:12px;color:var(--txt2)}
+.btn{flex:1;padding:14px;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}.btn:active{transform:scale(.97)}
+.bp{background:var(--pri);color:#fff}.bs{background:var(--ok);color:#fff}.bo{background:transparent;color:var(--pri);border:2px solid var(--pri)}.bd{background:var(--err);color:#fff}.bw{background:var(--warn);color:#fff}
+.li{flex:1;padding:10px;border:1px solid var(--bdr);border-radius:8px;font-size:15px;text-align:center}
+.step{display:flex;gap:8px;margin:6px 0;align-items:flex-start}.step-i{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px;background:#E8F8F5}.step-t{font-size:13px;line-height:1.6}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sc{background:var(--card);border-radius:var(--r);padding:16px;text-align:center;box-shadow:var(--sh)}.sv{font-size:28px;font-weight:700;color:var(--pri)}.sl{font-size:12px;color:var(--txt2);margin-top:4px}
+.td{font-size:64px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--pri);text-align:center}.tl{font-size:13px;color:var(--txt2);margin-top:4px;text-align:center}
+.wk{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--bdr);cursor:pointer}
+.wl{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;background:#EBF5FB;color:var(--pri)}.wl.tod{background:var(--pri);color:#fff}.wl.rst{background:#FDEDEC;color:var(--err)}
+.wc{flex:1}.wt{font-size:14px;font-weight:600}.wd{font-size:12px;color:var(--txt2)}
+.luca .hero{background:linear-gradient(135deg,#F39C12,#E67E22)}.luca .en{background:#F39C12}
+.mode-btn{display:inline-block;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:600;margin:4px;cursor:pointer;border:1.5px solid var(--bdr);background:var(--card);color:var(--txt)}.mode-btn.act{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tab-bar{display:flex;gap:4px;margin-bottom:12px;overflow-x:auto;padding-bottom:4px}.tab{padding:6px 14px;border-radius:16px;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer;background:var(--card);color:var(--txt2);border:1px solid var(--bdr)}.tab.act{background:var(--pri);color:#fff;border-color:var(--pri)}
+.pf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.pfi{padding:4px 12px;border-radius:16px;font-size:12px;border:1px solid var(--bdr);background:var(--card);cursor:pointer;color:var(--txt2)}.pfi.act{background:var(--pri);color:#fff;border-color:var(--pri)}
+.ps{width:100%;padding:12px;border:1px solid var(--bdr);border-radius:8px;font-size:15px;margin-bottom:12px}
+.pi{display:flex;align-items:center;gap:10px;padding:12px 8px;border-bottom:1px solid var(--bdr);cursor:pointer}.pi:active{background:#F0F4F8}
+.pr{display:flex;align-items:center;gap:8px;margin:10px 0}.pr label{width:60px;font-size:14px;color:var(--txt2)}
+.pr input,.pr select{flex:1;padding:10px;border:1px solid var(--bdr);border-radius:8px;font-size:15px}
+.eei{display:flex;align-items:center;gap:8px;padding:10px;margin-bottom:6px;background:var(--card);border-radius:8px;box-shadow:var(--sh)}
+.eei .exn{flex:1;font-size:14px;font-weight:600}.eei .exp{font-size:11px;color:var(--txt2)}
+.abtn{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border:2px dashed var(--bdr);border-radius:8px;color:var(--pri);font-size:14px;font-weight:600;cursor:pointer;background:transparent;width:100%}
+.cmp{text-align:center;padding:40px 20px}.cmp-i{font-size:64px}.cmp-t{font-size:24px;font-weight:700;margin:16px 0 8px}.cmp-s{font-size:14px;color:var(--txt2)}.cmp-st{margin:24px 0}.cmp-v{font-size:14px;margin:8px 0}.cmp-v strong{color:var(--pri)}
+::-webkit-scrollbar{width:0}
+</style>
+</head>
+<body>
+<div class="mo" id="memberModal"><div class="mc"><div class="mt">切换成员</div><div id="memberList"></div></div></div>
+<div class="mo" id="detailModal"><div class="mc" id="detailContent"></div></div>
+<div class="mo" id="pickerModal"><div class="mc"><div class="mt">添加动作</div><input type="text" class="ps" id="pSearch" placeholder="搜索动作..." oninput="filterPk()"><div class="pf" id="pFilters"></div><div id="pList" style="max-height:50vh;overflow-y:auto"></div></div></div>
+<div class="mo" id="paramModal"><div class="mc"><div class="mt" id="paramTitle">编辑参数</div><div id="paramContent"></div></div></div>
+
+<div class="pg act" id="pgToday"><div class="hdr"><div class="ttl">今日训练</div><div class="badge" onclick="showMM()"><span id="bAv"></span><span id="bNm"></span></div></div><div id="todayCt"></div></div>
+<div class="pg" id="pgExec"><div id="execCt"></div></div>
+<div class="pg" id="pgPlan"><div class="hdr"><div class="ttl">周计划</div><div class="badge" onclick="showMM()"><span id="pAv"></span><span id="pNm"></span></div></div><div id="planCt"></div></div>
+<div class="pg" id="pgProg"><div class="hdr"><div class="ttl">训练记录</div></div><div id="progCt"></div></div>
+<div class="pg" id="pgSet"><div class="hdr"><div class="ttl">设置</div></div><div id="setCt"></div></div>
+<div class="pg" id="pgEdit"><div id="editCt"></div></div>
+<div class="pg" id="pgLib"><div class="hdr"><div class="ttl">动作库</div><div class="badge" onclick="showMM()"><span id="lAv"></span><span id="lNm"></span></div></div><div id="libCt"></div></div>
+<div class="pg" id="pgQuick"><div id="quickCt"></div></div>
+
+<div class="bnav">
+<div class="ni act" data-p="pgToday"><span class="ic">🏋️</span><span>今日</span></div>
+<div class="ni" data-p="pgPlan"><span class="ic">📅</span><span>计划</span></div>
+<div class="ni" data-p="pgLib"><span class="ic">📚</span><span>动作库</span></div>
+<div class="ni" data-p="pgProg"><span class="ic">📊</span><span>记录</span></div>
+<div class="ni" data-p="pgSet"><span class="ic">⚙️</span><span>设置</span></div>
+</div>
+
+<script>
+// ===== MEMBERS =====
+const M=[
+{id:'dad',name:'爸爸',av:'💪',goal:'增肌·力量·体态',type:'am',modes:['增肌','力量','姿态改善','开胯/横叉','Zone 2','拳击有氧','太极/站桩','家庭共练']},
+{id:'mom',name:'妈妈',av:'🧘',goal:'减脂·塑形·体态',type:'af',modes:['减脂','塑形','姿态改善','有氧','柔韧恢复','拳击燃脂','家庭共练']},
+{id:'evan',name:'Evan',av:'🌟',goal:'体态改善·协调·平衡',type:'ch',modes:['体态改善','核心协调','趣味运动','蹦床','柔韧','家庭共练']},
+{id:'luca',name:'Luca',av:'🐻',goal:'趣味运动·家庭互动',type:'td',modes:['趣味运动','家庭互动','蹦床游戏','动作模仿','节奏平衡','拉伸放松']}
+];
+
+// ===== EXERCISE DB =====
+const E={
+// --- CHEST ---
+ch_press:{vid:'https://www.youtube.com/watch?v=Im732DULxr8',nm:'哑铃上斜卧推',bd:'胸',eq:'哑铃+Bench',t:'primary',a:1,c:0,img:'img/chest_press.png',
+pm:{s:4,r:'8-10',rs:90},pc:{s:3,r:15,rs:30},
+st:[{i:'📐',t:'Bench调至30-45度上斜'},{i:'🤲',t:'双手持哑铃于胸部两侧'},{i:'💨',t:'呼气推起至手臂伸直（不锁死）'},{i:'🌬️',t:'吸气缓慢下放至胸部水平'},{i:'⚠️',t:'肩胛收紧贴Bench，肘部约45度'}]},
+ch_fly:{vid:'https://www.youtube.com/watch?v=binaxfcRjBs',nm:'哑铃飞鸟',bd:'胸',eq:'哑铃+Bench',t:'accessory',a:1,c:0,img:'img/chest_fly.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'平躺Bench，哑铃伸直于胸上方'},{i:'🌬️',t:'手臂微弯，吸气向两侧打开'},{i:'💨',t:'呼气沿弧线合拢'},{i:'💡',t:'想象环抱大树的弧线'}]},
+ch_squeeze:{vid:'https://www.youtube.com/watch?v=Im732DULxr8',img:'img/chest_press.png',nm:'胸部挤压器',bd:'胸',eq:'胸部挤压器',t:'accessory',a:1,c:0,
+pm:{s:3,r:'12-15',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'坐姿或站姿，双手握把手'},{i:'💨',t:'呼气用力挤压至中间'},{i:'⏱️',t:'保持1-2秒顶峰收缩'},{i:'🌬️',t:'吸气缓慢回放'}]},
+ch_push:{vid:'https://www.youtube.com/watch?v=l2w2zn_-bQk',nm:'俯卧撑',bd:'胸',eq:'自重',t:'alternate',a:1,c:1,cn:'超级英雄撑',img:'img/pushup.png',
+pm:{s:3,r:'12-15',rs:60},pc:{s:3,r:15,rs:30},cp:{s:2,r:8,rs:45},
+st:[{i:'🤲',t:'双手略宽于肩，身体成一条线'},{i:'🌬️',t:'吸气屈肘下降至胸接近地面'},{i:'💨',t:'呼气推起'},{i:'👶',t:'儿童版：跪姿俯卧撑'}]},
+// --- BACK ---
+bk_pull:{vid:'https://www.youtube.com/watch?v=-yuVO8GRPh0',nm:'引体向上',bd:'背',eq:'引体向上横杆',t:'primary',a:1,c:0,img:'img/pullup.png',
+pm:{s:4,r:'6-10',rs:90},pc:{s:3,r:10,rs:45},
+st:[{i:'🤲',t:'双手正握横杆，略宽于肩'},{i:'⬇️',t:'肩胛下沉（不耸肩）'},{i:'💨',t:'呼气拉起至下巴过杆'},{i:'🌬️',t:'吸气缓慢下放'},{i:'💡',t:'做不起来可用弹力绳辅助'}]},
+bk_row:{vid:'https://www.youtube.com/watch?v=VJiVVkb5ppo',nm:'哑铃单臂划船',bd:'背',eq:'哑铃+Bench',t:'primary',a:1,c:0,img:'img/db_row.png',
+pm:{s:4,r:'8-10',rs:90},pc:{s:3,r:12,rs:30},
+st:[{i:'🤲',t:'一手一膝撑Bench，另一手持哑铃'},{i:'💨',t:'呼气拉至腰侧，挤压背部'},{i:'🌬️',t:'吸气缓慢下放'},{i:'⚠️',t:'躯干稳定不旋转'}]},
+bk_trx:{vid:'https://www.youtube.com/watch?v=Ck5FC7TekeE',nm:'TRX划船',bd:'背',eq:'TRX',t:'accessory',a:1,c:1,cn:'绳子拉拉',img:'img/trx_row.png',
+pm:{s:3,r:'12-15',rs:60},pc:{s:3,r:15,rs:30},cp:{s:2,r:10,rs:45},
+st:[{i:'🤲',t:'双手握TRX把手，身体后倾成线'},{i:'💨',t:'呼气将身体拉向把手'},{i:'🌬️',t:'吸气缓慢放回'},{i:'💡',t:'身体越平难度越大'}]},
+// --- TRX EXERCISES ---
+trx_push:{vid:'https://www.youtube.com/watch?v=70mR7FUnUSg',nm:'TRX胸推',bd:'胸',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_pushup.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'面朝地面，双手握TRX把手'},{i:'🌬️',t:'吸气弯肘，身体下降'},{i:'💨',t:'呼气推起回到起始位'},{i:'💡',t:'身体越斜难度越大'},{i:'⚠️',t:'核心收紧，身体保持一条线'}]},
+trx_fly:{vid:'https://www.youtube.com/watch?v=VeiB4nfSpeQ',nm:'TRX飞鸟',bd:'胸',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_fly.png',
+pm:{s:3,r:'8-10',rs:60},pc:{s:3,r:12,rs:30},
+st:[{i:'🤲',t:'面朝地面，双手握TRX把手伸直'},{i:'🌬️',t:'手臂微弯，向两侧打开'},{i:'💨',t:'呼气收回至起始位'},{i:'⚠️',t:'控制速度，不要突然放开'}]},
+trx_curl:{vid:'https://www.youtube.com/watch?v=70mR7FUnUSg',nm:'TRX二头弯举',bd:'手臂',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_curl.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'面朝上方，双手握TRX把手'},{i:'💨',t:'弯曲手肘，将身体拉向把手'},{i:'🌬️',t:'缓慢放回'},{i:'💡',t:'只弯肘，上臂保持不动'}]},
+trx_tri:{vid:'https://www.youtube.com/watch?v=70mR7FUnUSg',nm:'TRX三头臂屈伸',bd:'手臂',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_tricep.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'面朝地面，双手握TRX把手于头部上方'},{i:'🌬️',t:'弯肘让身体前倾'},{i:'💨',t:'伸直手臂推回'},{i:'⚠️',t:'只动前臂，上臂固定'}]},
+trx_squat:{vid:'https://www.youtube.com/watch?v=A5WBtLB10O4',nm:'TRX深蹲',bd:'腿',eq:'TRX',t:'accessory',a:1,c:1,cn:'TRX蹲蹲',img:'img/trx_squat.png',
+pm:{s:3,r:'12-15',rs:60},pc:{s:3,r:15,rs:30},cp:{s:2,r:10,rs:30},
+st:[{i:'🤲',t:'双手握TRX把手，身体后倾'},{i:'🌬️',t:'吸气下蹲至大腿平行'},{i:'💨',t:'呼气站起'},{i:'💡',t:'TRX帮助保持平衡，适合初学者'}]},
+trx_lunge:{vid:'https://www.youtube.com/watch?v=rHrX3Y0hlmw',nm:'TRX弓步蹲',bd:'腿',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_lunge.png',
+pm:{s:3,r:'10每侧',rs:60},pc:{s:3,r:'12每侧',rs:30},
+st:[{i:'🦵',t:'一脚放入TRX脚环中（悬挂）'},{i:'🌬️',t:'前腿屈膝下蹲'},{i:'💨',t:'呼气站起'},{i:'⚠️',t:'前膝不超过脚尖太多'}]},
+trx_ham:{vid:'https://www.youtube.com/watch?v=A5WBtLB10O4',nm:'TRX腿弯举',bd:'腿',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_hamcurl.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🛋️',t:'仰卧，脚后跟放入TRX脚环'},{i:'💨',t:'臀部抬起，弯曲膝盖拉向臀部'},{i:'🌬️',t:'缓慢伸直回去'},{i:'💡',t:'训练腘绳肌和臀肌'}]},
+trx_crunch:{vid:'https://www.youtube.com/watch?v=SaaacmlkKxY',nm:'TRX卷腹/Pike',bd:'腹',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_crunch.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:12,rs:30},
+st:[{i:'🤲',t:'俯卧撑位，双脚放入TRX脚环'},{i:'💨',t:'屈膝将膝盖拉向胸口（卷腹）'},{i:'💨',t:'或直腿抬臀（Pike）'},{i:'🌬️',t:'缓慢回到起始位'}]},
+trx_mt:{vid:'https://www.youtube.com/watch?v=viKGB3zxz2k',nm:'TRX登山者',bd:'腹',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_mountain.png',
+pm:{s:3,r:'30秒',rs:30},pc:{s:3,r:'30秒',rs:20},
+st:[{i:'🤲',t:'俯卧撑位，双脚放入TRX脚环'},{i:'🏃',t:'交替将膝盖拉向胸口'},{i:'💡',t:'速度可快可慢，快=燃脂，慢=核心'}]},
+trx_y:{vid:'https://www.youtube.com/watch?v=2iTrqBSC_v4',nm:'TRX Y字抬起',bd:'肩',eq:'TRX',t:'posture',a:1,c:0,img:'img/trx_yraise.png',
+pm:{s:3,r:10,rs:45},pc:{s:2,r:12,rs:30},
+st:[{i:'🤲',t:'面朝上方，后倾握TRX把手'},{i:'💨',t:'双臂伸直向上拉成Y字形'},{i:'💪',t:'挤压肩胛骨'},{i:'⭐',t:'改善圆肩/驼背的好动作'}]},
+trx_revfly:{vid:'https://www.youtube.com/watch?v=3qLTxI_z4cM',nm:'TRX反向飞鸟',bd:'肩',eq:'TRX',t:'posture',a:1,c:0,img:'img/trx_revfly.png',
+pm:{s:3,r:12,rs:45},pc:{s:2,r:12,rs:30},
+st:[{i:'🤲',t:'面朝上方，后倾握TRX把手'},{i:'💨',t:'双臂向两侧打开（T字形）'},{i:'💪',t:'挤压后肩和肩胛'},{i:'💡',t:'训练后束三角肌+菱形肌'}]},
+trx_bridge:{vid:'https://www.youtube.com/watch?v=A5WBtLB10O4',nm:'TRX臀桥',bd:'腿',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_bridge.png',
+pm:{s:3,r:'12-15',rs:45},pc:{s:3,r:15,rs:30},
+st:[{i:'🛋️',t:'仰卧，脚后跟放入TRX脚环'},{i:'💨',t:'挤压臀肌，抬起髋部至最高'},{i:'⏱️',t:'保持2秒'},{i:'🌬️',t:'缓慢放下'}]},
+trx_plank:{vid:'https://www.youtube.com/watch?v=uGqawpwBNYE',nm:'TRX平板支撑',bd:'腹',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_plank.png',
+pm:{s:3,r:'30-45秒',rs:30},pc:{s:3,r:'30秒',rs:20},
+st:[{i:'🤲',t:'前臂撑地，双脚放入TRX脚环'},{i:'💪',t:'身体成一条线，核心收紧'},{i:'⏱️',t:'保持30-45秒'},{i:'💡',t:'比普通平板更不稳定=更强核心'}]},
+trx_pistol:{vid:'https://www.youtube.com/watch?v=34nwUPaqlMY',nm:'TRX单腿深蹲',bd:'腿',eq:'TRX',t:'accessory',a:1,c:0,img:'img/trx_pistol.png',
+pm:{s:3,r:'6-8每侧',rs:60},pc:{s:3,r:'8每侧',rs:45},
+st:[{i:'🤲',t:'双手握TRX把手，一脚抬起'},{i:'🌬️',t:'支撑腿缓慢下蹲至最低'},{i:'💨',t:'借助TRX辅助站起'},{i:'💡',t:'TRX帮助平衡，逐步减少依赖'}]},
+bk_face:{vid:'https://www.youtube.com/watch?v=wZ6oIV1tKH4',nm:'弹力绳面拉',bd:'背',eq:'弹力绳',t:'posture',a:1,c:1,cn:'射箭手',img:'img/band_pull.png',
+pm:{s:3,r:15,rs:60},pc:{s:2,r:15,rs:30},cp:{s:2,r:12,rs:45},
+st:[{i:'📐',t:'弹力绳固定在高处'},{i:'💨',t:'拉向面部两侧'},{i:'🔄',t:'外旋手臂，挤压肩胛骨'},{i:'⭐',t:'重要姿态矫正动作！改善圆肩'}]},
+// --- SHOULDER ---
+sh_press:{vid:'https://www.youtube.com/watch?v=q4PT0UHyW9Q',nm:'哑铃肩推（坐姿）',bd:'肩',eq:'哑铃+Bench',t:'primary',a:1,c:0,img:'img/shoulder_press.png',
+pm:{s:4,r:'8-10',rs:90},pc:{s:3,r:15,rs:30},
+st:[{i:'📐',t:'Bench调至80-85度'},{i:'🤲',t:'哑铃举至肩部两侧'},{i:'💨',t:'呼气推起至头上方'},{i:'🌬️',t:'吸气下放至耳朵水平'},{i:'⚠️',t:'不要过度弓背'}]},
+sh_lat:{vid:'https://www.youtube.com/watch?v=Q1ToSDFDQjY',nm:'哑铃侧平举',bd:'肩',eq:'哑铃',t:'accessory',a:1,c:0,img:'img/lateral_raise.png',
+pm:{s:3,r:'12-15',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'站姿持轻哑铃垂于两侧'},{i:'💨',t:'手臂微弯，呼气侧举至肩高'},{i:'🌬️',t:'吸气缓慢放下'},{i:'💡',t:'不要耸肩！想象倒水'}]},
+sh_rear:{vid:'https://www.youtube.com/watch?v=O3uf_PCRPEE',nm:'俯身飞鸟（后束）',bd:'肩',eq:'哑铃',t:'accessory',a:1,c:0,img:'img/rear_fly.png',
+pm:{s:3,r:'12-15',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'📐',t:'站姿俯身45-60度'},{i:'💨',t:'向两侧打开至肩高'},{i:'🌬️',t:'挤压后肩，放下'}]},
+sh_extrot:{vid:'https://www.youtube.com/watch?v=BJepHlhbbmg',img:'img/ext_rotation.png',nm:'哑铃外旋',bd:'肩',eq:'哑铃（轻）',t:'posture',a:1,c:0,
+pm:{s:2,r:15,rs:30},pc:{s:2,r:15,rs:30},
+st:[{i:'🤲',t:'肘贴身侧，持轻哑铃'},{i:'🔄',t:'小臂向外旋转'},{i:'💡',t:'改善肩袖稳定和圆肩'}]},
+// --- ARMS ---
+ar_curl:{vid:'https://www.youtube.com/watch?v=2g4v5qv8ByM',nm:'哑铃弯举',bd:'手臂',eq:'哑铃',t:'primary',a:1,c:0,img:'img/bicep_curl.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'站姿持哑铃，掌心朝前'},{i:'💨',t:'呼气弯举至肩部'},{i:'💪',t:'顶峰挤压二头'},{i:'🌬️',t:'吸气缓慢放下'},{i:'⚠️',t:'上臂保持不动'}]},
+ar_ham:{vid:'https://www.youtube.com/watch?v=t8jIkV7laYU',nm:'锤式弯举',bd:'手臂',eq:'哑铃',t:'accessory',a:1,c:0,img:'img/hammer_curl.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'掌心相对（中立握）'},{i:'💨',t:'呼气弯举至肩部'},{i:'💡',t:'同时训练二头和前臂'}]},
+ar_over:{vid:'https://www.youtube.com/watch?v=fQE1xAi4Zvw',nm:'哑铃过顶臂屈伸',bd:'手臂',eq:'哑铃',t:'primary',a:1,c:0,img:'img/overhead_ext.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'双手握哑铃举过头顶'},{i:'🌬️',t:'吸气弯肘放至脑后'},{i:'💨',t:'呼气伸直举回'},{i:'⚠️',t:'上臂贴近耳朵不动'}]},
+ar_skull:{vid:'https://www.youtube.com/watch?v=QXzhjRnYRT0',nm:'碎颅者',bd:'手臂',eq:'哑铃+Bench',t:'accessory',a:1,c:0,img:'img/skullcrusher.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:12,rs:30},
+st:[{i:'🛋️',t:'仰卧Bench，哑铃伸直于胸上方'},{i:'🌬️',t:'保持上臂不动，弯肘下放至额头'},{i:'💨',t:'呼气伸直'},{i:'⚠️',t:'动作要慢，全程控制'}]},
+// --- LEGS ---
+lg_sqt:{vid:'https://www.youtube.com/watch?v=_BQVGDmnyQI',nm:'哑铃深蹲',bd:'腿',eq:'哑铃',t:'primary',a:1,c:0,img:'img/squat.png',
+pm:{s:4,r:'8-10',rs:90},pc:{s:3,r:15,rs:30},
+st:[{i:'🦵',t:'双脚与肩同宽，持哑铃'},{i:'🌬️',t:'吸气屈膝下蹲至大腿平行'},{i:'💨',t:'呼气站起'},{i:'⚠️',t:'膝盖与脚尖一致，背部挺直'}]},
+lg_bulg:{vid:'https://www.youtube.com/watch?v=HPfpii2-4ro',nm:'保加利亚分腿蹲',bd:'腿',eq:'哑铃+Bench',t:'accessory',a:1,c:0,img:'img/bulgarian.png',
+pm:{s:3,r:'10每侧',rs:60},pc:{s:3,r:'12每侧',rs:30},
+st:[{i:'🦵',t:'一脚放身后Bench上'},{i:'🤲',t:'双手持哑铃'},{i:'🌬️',t:'吸气前腿屈膝下蹲'},{i:'💨',t:'呼气站起'},{i:'⚠️',t:'躯干保持直立'}]},
+lg_rdl:{vid:'https://www.youtube.com/watch?v=5u_hQA-r4yk',nm:'哑铃罗马尼亚硬拉',bd:'腿',eq:'哑铃',t:'primary',a:1,c:0,img:'img/deadlift.png',
+pm:{s:4,r:'8-10',rs:90},pc:{s:3,r:12,rs:30},
+st:[{i:'🧍',t:'站姿持哑铃于大腿前'},{i:'🌬️',t:'膝盖微弯，髋部后推下放'},{i:'🦵',t:'感受腘绳肌拉伸'},{i:'💨',t:'呼气回站姿'},{i:'⚠️',t:'背部平直！不弯腰'}]},
+lg_bridge:{vid:'https://youtu.be/ZhjAlksu06w',nm:'哑铃臀桥',bd:'腿',eq:'哑铃+瑜伽垫',t:'accessory',a:1,c:1,cn:'桥桥',img:'img/glute_bridge.png',
+pm:{s:3,r:'12-15',rs:60},pc:{s:3,r:15,rs:30},cp:{s:2,r:10,rs:30},
+st:[{i:'🤲',t:'仰卧屈膝，哑铃放髋部'},{i:'💨',t:'呼气挤压臀部推髋至最高'},{i:'🌬️',t:'保持1-2秒后放下'},{i:'👶',t:'儿童版：自重即可'}]},
+lg_calf:{vid:'https://www.youtube.com/watch?v=ZzX7eLeWpUI',nm:'站姿提踵',bd:'小腿',eq:'哑铃',t:'accessory',a:1,c:0,img:'img/calf_raise.png',
+pm:{s:4,r:'15-20',rs:45},pc:{s:3,r:20,rs:30},
+st:[{i:'🤲',t:'双手持哑铃'},{i:'💨',t:'呼气踮起脚尖至最高'},{i:'🌬️',t:'保持1秒后缓慢放下'},{i:'💡',t:'动作要慢，感受小腿'}]},
+lg_lunge:{vid:'https://www.youtube.com/watch?v=myiGaJhVDeQ',nm:'哑铃弓步',bd:'腿',eq:'哑铃',t:'accessory',a:1,c:0,img:'img/lunge.png',
+pm:{s:3,r:'10每侧',rs:60},pc:{s:3,r:'12每侧',rs:30},
+st:[{i:'🦵',t:'持哑铃站姿'},{i:'🌬️',t:'一脚向前跨出弓步'},{i:'💨',t:'前腿推回起始位'},{i:'⚠️',t:'前膝不超过脚尖'}]},
+// --- CORE ---
+co_hang:{vid:'https://www.youtube.com/watch?v=mKKcmbwtmgU',nm:'悬挂举腿',bd:'腹',eq:'引体向上横杆',t:'primary',a:1,c:0,img:'img/hanging_leg.png',
+pm:{s:3,r:'10-15',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'双手握横杆悬挂'},{i:'💨',t:'呼气抬腿至平行或更高'},{i:'🌬️',t:'吸气缓慢放下'},{i:'💡',t:'初学者可屈膝版本'}]},
+co_plank:{vid:'https://www.youtube.com/watch?v=YtFrzTIOkqQ',nm:'平板支撑',bd:'腹',eq:'瑜伽垫',t:'accessory',a:1,c:1,cn:'钢铁侠撑',img:'img/plank.png',
+pm:{s:3,r:'30-60秒',rs:45},pc:{s:3,r:'30-60秒',rs:30},cp:{s:2,r:'20-30秒',rs:30},
+st:[{i:'🤲',t:'前臂撑地，身体成线'},{i:'💪',t:'核心收紧，不塌腰不弓背'},{i:'⚠️',t:'臀部不要翘起'}]},
+co_dead:{vid:'https://www.youtube.com/watch?v=Afa89jCoKuw',nm:'死虫式',bd:'腹',eq:'瑜伽垫',t:'posture',a:1,c:1,cn:'翻倒的甲虫',img:'img/deadbug.png',
+pm:{s:2,r:'10每侧',rs:45},pc:{s:2,r:'10每侧',rs:30},cp:{s:2,r:'8每侧',rs:30},
+st:[{i:'🤲',t:'仰卧，双手指天，腿屈膝90度悬空'},{i:'🔄',t:'对侧手脚同时伸出'},{i:'⚠️',t:'全程腰部不离开地面！'}]},
+co_side:{vid:'https://www.youtube.com/watch?v=S1VXVCzFxIU',nm:'侧平板支撑',bd:'腹',eq:'瑜伽垫',t:'accessory',a:1,c:1,cn:'侧躺超人',img:'img/side_plank.png',
+pm:{s:2,r:'30秒每侧',rs:30},pc:{s:2,r:'30秒每侧',rs:30},cp:{s:2,r:'15秒每侧',rs:30},
+st:[{i:'🤲',t:'侧身前臂撑地'},{i:'💪',t:'身体成直线，髋部不下沉'}]},
+// --- POSTURE ---
+ps_chin:{vid:'https://youtu.be/fJywDb-kxQ0',nm:'Chin Tuck（收下巴）',bd:'姿态',eq:'无',t:'posture',a:1,c:1,cn:'双下巴游戏',img:'img/chin_tuck.png',
+pm:{s:2,r:15,rs:30},pc:{s:2,r:15,rs:30},cp:{s:2,r:10,rs:30},
+st:[{i:'🧍',t:'坐姿或站姿，目视前方'},{i:'⬅️',t:'收下巴水平向后（做双下巴）'},{i:'⏱️',t:'保持5秒，放松'},{i:'⭐',t:'改善脖子前倾最重要的动作'}]},
+ps_wall:{vid:'https://www.youtube.com/watch?v=R1ioFNXufLs',img:'img/wall_angel.png',nm:'靠墙天使',bd:'姿态',eq:'无',t:'posture',a:1,c:1,cn:'雪地天使',
+pm:{s:2,r:10,rs:30},pc:{s:2,r:10,rs:30},cp:{s:2,r:10,rs:30},
+st:[{i:'🧍',t:'后脑勺、肩、臀、脚跟贴墙'},{i:'🤲',t:'双手举起贴墙呈投降姿势'},{i:'🔄',t:'手臂沿墙上下滑动，保持贴墙'},{i:'⭐',t:'改善圆肩和肩胛控制'}]},
+ps_ytwl:{vid:'https://www.youtube.com/watch?v=VCHwZgGPJJA',img:'img/ytwl.png',nm:'YTWL练习',bd:'姿态',eq:'Bench',t:'posture',a:1,c:1,cn:'超人字母操',
+pm:{s:2,r:'8每字母',rs:45},pc:{s:2,r:'8每字母',rs:30},cp:{s:2,r:'6每字母',rs:30},
+st:[{i:'🛋️',t:'俯卧在Bench上'},{i:'🔤',t:'Y：双臂伸直向前上方'},{i:'🔤',t:'T：双臂侧平举'},{i:'🔤',t:'W：手肘弯曲外旋成W'},{i:'🔤',t:'L：手臂L形外旋'},{i:'💡',t:'每个保持2秒，挤压肩胛'}]},
+ps_cat:{vid:'https://www.youtube.com/watch?v=veHxcCbVqls',nm:'猫牛式',bd:'姿态',eq:'瑜伽垫',t:'posture',a:1,c:1,cn:'猫和牛',td:1,img:'img/cat_cow.png',
+pm:{s:1,r:10,rs:0},pc:{s:1,r:10,rs:0},cp:{s:1,r:10,rs:0},
+st:[{i:'🐱',t:'四点跪姿'},{i:'🌬️',t:'猫式：呼气弓背，下巴收向胸口'},{i:'💨',t:'牛式：吸气塌腰，头部抬起'},{i:'💡',t:'缓慢交替，改善胸椎活动度'}]},
+ps_chest_str:{vid:'https://www.youtube.com/watch?v=M850sCj9LHQ',img:'img/chest_fly.png',nm:'胸肌门框拉伸',bd:'姿态',eq:'无',t:'posture',a:1,c:0,
+pm:{s:2,r:'30秒每侧',rs:15},pc:{s:2,r:'30秒每侧',rs:15},
+st:[{i:'🚪',t:'手臂90度撑门框'},{i:'🦵',t:'身体前倾，感受胸肌拉伸'},{i:'⏱️',t:'保持30秒'},{i:'💡',t:'放松过紧的胸肌，改善圆肩'}]},
+ps_scap:{vid:'https://www.youtube.com/watch?v=9xTOEEJI2KA',img:'img/band_scapula.png',nm:'肩胛后缩（弹力绳）',bd:'姿态',eq:'弹力绳',t:'posture',a:1,c:0,
+pm:{s:2,r:15,rs:30},pc:{s:2,r:15,rs:30},
+st:[{i:'🤲',t:'双手持弹力绳于胸前'},{i:'💨',t:'拉开至挤压肩胛骨'},{i:'🌬️',t:'缓慢回放'},{i:'💡',t:'强化肩胛稳定性'}]},
+// --- GRIP ---
+gr_squeeze:{vid:'https://www.youtube.com/watch?v=XnQfryzMt-Q',img:'img/grip_squeeze.png',nm:'握力器挤压',bd:'握力',eq:'握力器',t:'primary',a:1,c:0,
+pm:{s:3,r:'15-20',rs:45},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'手持握力器'},{i:'💨',t:'缓慢挤压至完全闭合'},{i:'⏱️',t:'顶峰保持2秒'},{i:'🌬️',t:'缓慢松开'}]},
+gr_hold:{vid:'https://www.youtube.com/watch?v=XnQfryzMt-Q',img:'img/grip_hold.png',nm:'握力器保持',bd:'握力',eq:'握力器',t:'accessory',a:1,c:0,
+pm:{s:3,r:'最长时间',rs:45},pc:{s:3,r:'最长时间',rs:30},
+st:[{i:'🤲',t:'完全挤压握力器'},{i:'⏱️',t:'保持尽可能长的时间'},{i:'💡',t:'训练等长握力'}]},
+gr_farmer:{vid:'https://www.youtube.com/watch?v=ej7zr-58Z2M',nm:'农夫行走',bd:'握力',eq:'哑铃（重）',t:'primary',a:1,c:0,img:'img/farmer_walk.png',
+pm:{s:3,r:'30秒',rs:60},pc:{s:3,r:'30秒',rs:45},
+st:[{i:'🤲',t:'双手持重哑铃'},{i:'🚶',t:'保持肩胛下沉，向前走'},{i:'⏱️',t:'走30秒'},{i:'💡',t:'同时训练握力和核心'}]},
+gr_hang:{vid:'https://www.youtube.com/watch?v=5FQJJvUAYx4',nm:'横杆悬挂',bd:'握力',eq:'引体向上横杆',t:'accessory',a:1,c:0,img:'img/hanging.png',
+pm:{s:3,r:'最长时间',rs:60},pc:{s:3,r:'最长时间',rs:45},
+st:[{i:'🤲',t:'双手握横杆悬挂'},{i:'⬇️',t:'主动肩胛下沉'},{i:'⏱️',t:'保持尽可能久'}]},
+gr_wrist:{vid:'https://www.youtube.com/watch?v=7ac_qmBjkFI',nm:'哑铃手腕弯举',bd:'握力',eq:'哑铃（轻）',t:'accessory',a:1,c:0,img:'img/wrist_curl.png',
+pm:{s:3,r:15,rs:30},pc:{s:3,r:15,rs:30},
+st:[{i:'🤲',t:'前臂放腿上，持轻哑铃'},{i:'🔄',t:'腕部向上弯举'},{i:'💡',t:'训练前臂屈肌'}]},
+// --- NECK ---
+nk_iso:{vid:'https://www.youtube.com/watch?v=0kWF968uFXY',nm:'颈部四向等长抗阻',bd:'颈部',eq:'自重',t:'primary',a:1,c:0,img:'img/neck_stretch.png',
+pm:{s:3,r:'10秒x4方向',rs:30},pc:{s:2,r:'10秒x4方向',rs:30},
+st:[{i:'🤲',t:'手掌抵住头部前/后/左/右'},{i:'💪',t:'颈部发力对抗，保持10秒'},{i:'🔄',t:'四个方向各做一组'},{i:'⚠️',t:'力度适中，不要猛用力'}]},
+nk_flex:{vid:'https://www.youtube.com/watch?v=0kWF968uFXY',img:'img/neck_harness.png',nm:'负重颈屈',bd:'颈部',eq:'颈部头套',t:'primary',a:1,c:0,
+pm:{s:3,r:12,rs:45},pc:{s:3,r:12,rs:45},
+st:[{i:'🛋️',t:'仰卧，颈部头套连轻重量'},{i:'🌬️',t:'缓慢做点头动作'},{i:'⚠️',t:'从极轻重量开始！动作要慢'}]},
+nk_ext:{vid:'https://www.youtube.com/watch?v=0kWF968uFXY',img:'img/neck_harness.png',nm:'负重颈伸',bd:'颈部',eq:'颈部头套',t:'accessory',a:1,c:0,
+pm:{s:3,r:12,rs:45},pc:{s:3,r:12,rs:45},
+st:[{i:'🛋️',t:'俯卧在Bench边缘'},{i:'🔄',t:'头部上下运动'},{i:'⚠️',t:'轻重量，缓慢控制'}]},
+// --- BOXING ---
+bx_combo:{vid:'https://www.youtube.com/watch?v=sSfrZDolbRQ',img:'img/boxing_combo.png',nm:'拳击组合打桩',bd:'拳击',eq:'拳击手套+桩',t:'primary',a:1,c:0,
+pm:{s:5,r:'3分钟/轮',rs:60},pc:{s:3,r:'3分钟/轮',rs:60},
+st:[{i:'🥊',t:'基础：刺拳-直拳 (1-2)'},{i:'🥊',t:'进阶：刺拳-直拳-勾拳 (1-2-3)'},{i:'🥊',t:'高级：1-2-3-上勾拳 (1-2-3-4)'},{i:'⏱️',t:'每轮3分钟，休息1分钟'}]},
+bx_cardio:{vid:'https://www.youtube.com/watch?v=sSfrZDolbRQ',img:'img/boxing_combo.png',nm:'拳击有氧',bd:'拳击',eq:'手套+跳绳',t:'accessory',a:1,c:0,
+pm:{s:6,r:'3分钟/轮',rs:60},pc:{s:4,r:'3分钟/轮',rs:60},
+st:[{i:'🥊',t:'空击1.5分钟'},{i:'🏃',t:'跳绳1.5分钟'},{i:'🔄',t:'交替进行'},{i:'💡',t:'心率维持中高区'}]},
+bx_switch:{vid:'https://www.youtube.com/watch?v=sSfrZDolbRQ',img:'img/boxing_combo.png',nm:'Switch拳击游戏',bd:'拳击',eq:'Switch',t:'fun',a:1,c:1,cn:'拳击游戏',td:1,
+pm:{s:1,r:'15-20分钟',rs:0},pc:{s:1,r:'15-20分钟',rs:0},cp:{s:1,r:'10分钟',rs:0},
+st:[{i:'🎮',t:'打开Switch拳击App'},{i:'🥊',t:'跟着节奏出拳'},{i:'👨‍👩‍👧‍👦',t:'全家轮流挑战！'}]},
+// --- TAICHI / ZHAN ZHUANG ---
+tj_wuji:{vid:'https://www.youtube.com/watch?v=pK2yNJqSudY',img:'img/wuji_stance.png',nm:'无极桩',bd:'站桩',eq:'无',t:'primary',a:1,c:0,
+pm:{s:1,r:'5-20分钟',rs:0},pc:{s:1,r:'5-15分钟',rs:0},
+st:[{i:'🧍',t:'两脚平行与肩同宽，膝微屈'},{i:'🤲',t:'双手自然下垂'},{i:'🌬️',t:'自然腹式呼吸'},{i:'🧘',t:'全身放松，觉察身体'},{i:'⚠️',t:'不耸肩、不锁膝、不憋气'}]},
+tj_santi:{vid:'https://www.youtube.com/watch?v=Mzd49nj-G6k',img:'img/santi_stance.png',nm:'三体式',bd:'站桩',eq:'无',t:'primary',a:1,c:0,
+pm:{s:1,r:'每侧3-10分钟',rs:0},pc:{s:1,r:'每侧2-5分钟',rs:0},
+st:[{i:'🦵',t:'前三后七重心分配'},{i:'🤲',t:'前手虎口圆撑，后手护肋'},{i:'🧘',t:'含胸拔背、沉肩坠肘'},{i:'⚠️',t:'前脚虚踩，后腿承重'}]},
+tj_basic:{vid:'https://www.youtube.com/watch?v=7tBe1LspQaw',img:'img/taichi.png',nm:'太极起势+云手',bd:'太极',eq:'无',t:'accessory',a:1,c:0,
+pm:{s:1,r:'10分钟',rs:0},pc:{s:1,r:'10分钟',rs:0},
+st:[{i:'🤲',t:'起势：双手缓慢上升至肩高'},{i:'🌬️',t:'上升吸，下按呼'},{i:'🔄',t:'云手：重心左右移动，手随身走'},{i:'💡',t:'动作缓慢，呼吸配合'}]},
+// --- FLEXIBILITY ---
+fl_butter:{vid:'https://www.youtube.com/watch?v=xPB9UmqObzA',img:'img/butterfly.png',nm:'蝴蝶式',bd:'柔韧',eq:'瑜伽垫',t:'primary',a:1,c:1,cn:'蝴蝶坐',
+pm:{s:1,r:'60秒',rs:0},pc:{s:1,r:'60秒',rs:0},cp:{s:1,r:'30秒',rs:0},
+st:[{i:'🦵',t:'坐姿，脚掌相对'},{i:'⬇️',t:'膝盖向两侧打开'},{i:'🌬️',t:'呼吸放松，身体前倾'}]},
+fl_frog:{vid:'https://www.youtube.com/watch?v=mtOqsjyHfgA',img:'img/frog_stretch.png',nm:'蛙式拉伸',bd:'柔韧',eq:'瑜伽垫',t:'primary',a:1,c:0,
+pm:{s:1,r:'60秒',rs:0},pc:{s:1,r:'60秒',rs:0},
+st:[{i:'🐸',t:'四点跪姿，膝盖向两侧打开'},{i:'⬇️',t:'髋部向后下沉'},{i:'🌬️',t:'呼吸放松，逐渐加深'}]},
+fl_pigeon:{vid:'https://www.youtube.com/watch?v=pQAG9QmjsTs',img:'img/pigeon.png',nm:'鸽子式',bd:'柔韧',eq:'瑜伽垫',t:'accessory',a:1,c:0,
+pm:{s:1,r:'60秒每侧',rs:0},pc:{s:1,r:'60秒每侧',rs:0},
+st:[{i:'🦵',t:'前腿屈膝放地面'},{i:'⬇️',t:'后腿伸直，身体前倾'},{i:'🌬️',t:'每侧保持60秒'}]},
+fl_90:{vid:'https://www.youtube.com/watch?v=qyhIwW3T5XQ',img:'img/hip_90_90.png',nm:'90/90髋部拉伸',bd:'柔韧',eq:'瑜伽垫',t:'accessory',a:1,c:0,
+pm:{s:1,r:'60秒每侧',rs:0},pc:{s:1,r:'60秒每侧',rs:0},
+st:[{i:'🦵',t:'坐姿，前后腿各屈膝90度'},{i:'🔄',t:'旋转髋部交替两侧'},{i:'💡',t:'改善髋部灵活性'}]},
+fl_split_m:{vid:'https://www.youtube.com/watch?v=WwBlFH2TTGA',img:'img/hip_90_90.png',nm:'横叉训练器渐进',bd:'柔韧',eq:'横叉训练器',t:'primary',a:1,c:0,
+pm:{s:1,r:'3-5分钟',rs:0},pc:{s:1,r:'3-5分钟',rs:0},
+st:[{i:'📐',t:'缓慢打开至最大'},{i:'⏱️',t:'保持2-3分钟'},{i:'🌬️',t:'深呼吸放松'},{i:'⚠️',t:'痛感不超过5/10'}]},
+fl_lunge_str:{vid:'https://www.youtube.com/watch?v=QCMFktELb_0',img:'img/lunge_stretch.png',nm:'弓步髋屈肌拉伸',bd:'柔韧',eq:'瑜伽垫',t:'accessory',a:1,c:0,
+pm:{s:1,r:'60秒每侧',rs:0},pc:{s:1,r:'60秒每侧',rs:0},
+st:[{i:'🦵',t:'弓步跪地'},{i:'⬇️',t:'髋部前推'},{i:'🌬️',t:'感受髋屈肌拉伸'}]},
+fl_hamstr:{vid:'https://www.youtube.com/watch?v=ssQu922ZjZo',img:'img/seated_forward.png',nm:'坐姿前屈',bd:'柔韧',eq:'瑜伽垫',t:'accessory',a:1,c:1,cn:'手摸脚趾',
+pm:{s:1,r:'60秒',rs:0},pc:{s:1,r:'60秒',rs:0},cp:{s:1,r:'30秒',rs:0},
+st:[{i:'🦵',t:'坐姿双腿伸直'},{i:'🤲',t:'双手向前伸向脚尖'},{i:'🌬️',t:'呼气时加深'}]},
+// --- CHILD ---
+cd_super:{vid:'https://www.youtube.com/watch?v=RtOsyvRhPPo',nm:'超人飞',bd:'背',eq:'瑜伽垫',t:'primary',a:0,c:1,cn:'超人飞',img:'img/superman.png',
+cp:{s:2,r:10,rs:30},
+st:[{i:'🦸',t:'俯卧，双手伸向前方'},{i:'⬆️',t:'同时抬起双手和双脚'},{i:'⏱️',t:'保持2-3秒，放下'},{i:'💡',t:'像超人在飞！'}]},
+cd_bird:{vid:'https://www.youtube.com/watch?v=Eb9DP2Teu5U',img:'img/bird_dog2.png',nm:'猎犬站岗',bd:'核心',eq:'瑜伽垫',t:'primary',a:1,c:1,cn:'猎犬站岗',
+cp:{s:2,r:'8每侧',rs:30},pm:{s:2,r:'10每侧',rs:45},
+st:[{i:'🐕',t:'四点跪姿'},{i:'🔄',t:'同时伸出右手和左脚'},{i:'⏱️',t:'保持2-3秒，换边'},{i:'💡',t:'核心收紧，像机警的猎犬！'}]},
+cd_flam:{vid:'https://www.youtube.com/watch?v=Eb9DP2Teu5U',img:'img/flamingo.png',nm:'火烈鸟',bd:'平衡',eq:'无',t:'accessory',a:0,c:1,cn:'火烈鸟',td:1,
+cp:{s:2,r:'每侧30秒',rs:15},
+st:[{i:'🦩',t:'单腿站立'},{i:'⏱️',t:'看谁站得最久！'},{i:'💡',t:'张开手臂帮助平衡'}]},
+cd_bear:{vid:'https://www.youtube.com/watch?v=Eb9DP2Teu5U',nm:'大熊走路',bd:'协调',eq:'无',t:'accessory',a:0,c:1,cn:'大熊走路',td:1,img:'img/bear_crawl.png',
+cp:{s:2,r:'10米',rs:30},
+st:[{i:'🐻',t:'四肢着地，膝盖不着地'},{i:'🚶',t:'像大熊一样往前爬'},{i:'💡',t:'比赛谁最快！'}]},
+// --- LUCA FUN ---
+lc_frog:{vid:'https://www.youtube.com/watch?v=RtOsyvRhPPo',nm:'小青蛙跳',bd:'全身',eq:'无',t:'fun',a:0,c:1,cn:'小青蛙跳',td:1,img:'img/frog_jump.png',
+cp:{s:1,r:10,rs:0},st:[{i:'🐸',t:'蹲下来，用力跳起来！呱呱！'}]},
+lc_crab:{vid:'https://www.youtube.com/watch?v=RtOsyvRhPPo',img:'img/crab_walk2.png',nm:'螃蟹走',bd:'全身',eq:'无',t:'fun',a:0,c:1,cn:'螃蟹走',td:1,
+cp:{s:1,r:'10步',rs:0},st:[{i:'🦀',t:'肚子朝上，手脚撑地横着走！'}]},
+lc_tree:{vid:'https://www.youtube.com/watch?v=xPB9UmqObzA',img:'img/tree_stretch.png',nm:'大树摇摆',bd:'拉伸',eq:'无',t:'fun',a:0,c:1,cn:'大树摇摆',td:1,
+cp:{s:1,r:'每侧5次',rs:0},st:[{i:'🌳',t:'站直，双手举过头顶合掌，左右摇摆'}]},
+lc_mirror:{vid:'https://www.youtube.com/watch?v=YtFrzTIOkqQ',img:'img/mirror_game.png',nm:'镜子游戏',bd:'协调',eq:'无',t:'fun',a:0,c:1,cn:'镜子游戏',td:1,
+cp:{s:1,r:'3分钟',rs:0},st:[{i:'🪞',t:'模仿爸爸妈妈的动作！看谁学得像！'}]},
+lc_freeze:{vid:'https://www.youtube.com/watch?v=YtFrzTIOkqQ',img:'img/freeze_game.png',nm:'音乐冻结',bd:'节奏',eq:'无',t:'fun',a:0,c:1,cn:'音乐冻结',td:1,
+cp:{s:1,r:'3分钟',rs:0},st:[{i:'🎵',t:'音乐响就跳，停就定住！'}]},
+// --- RECOVERY ---
+rc_foam:{vid:'https://www.youtube.com/watch?v=6URyq0mmeIw',img:'img/foam_roll.png',nm:'泡沫轴松解',bd:'恢复',eq:'泡沫轴',t:'recovery',a:1,c:0,
+pm:{s:1,r:'10分钟',rs:0},pc:{s:1,r:'10分钟',rs:0},
+st:[{i:'🧘',t:'滚压目标肌群'},{i:'⏱️',t:'每个部位30-60秒'},{i:'💡',t:'遇到痛点停留多滚几下'}]},
+// --- TRAMPOLINE ---
+tr_bounce:{vid:'https://www.youtube.com/watch?v=YtFrzTIOkqQ',img:'img/trampoline.png',nm:'蹦床自由跳',bd:'有氧',eq:'蹦床',t:'fun',a:1,c:1,cn:'蹦蹦跳',td:1,
+pm:{s:1,r:'10-20分钟',rs:0},pc:{s:1,r:'10-15分钟',rs:0},cp:{s:1,r:'5-10分钟',rs:0},
+st:[{i:'🤸',t:'自由跳跃'},{i:'⭐',t:'尝试不同造型：星星、球形'},{i:'👨‍👩‍👧‍👦',t:'全家一起跳！'}]},
+// --- FAMILY ---
+fm_challenge:{vid:'https://www.youtube.com/watch?v=_BQVGDmnyQI',img:'img/family_squat.png',nm:'全家深蹲挑战',bd:'全身',eq:'无',t:'fun',a:1,c:1,cn:'全家深蹲',td:1,
+pm:{s:1,r:'累计100个',rs:0},pc:{s:1,r:'累计100个',rs:0},cp:{s:1,r:'累计20个',rs:0},
+st:[{i:'👨‍👩‍👧‍👦',t:'全家累计完成目标次数'},{i:'💪',t:'爸爸：负重深蹲 | 妈妈：自重 | 孩子：半蹲'},{i:'🏆',t:'看谁贡献最多！'}]},
+fm_stretch:{vid:'https://www.youtube.com/watch?v=ssQu922ZjZo',img:'img/family_stretch.png',nm:'全家拉伸放松',bd:'恢复',eq:'瑜伽垫',t:'fun',a:1,c:1,cn:'全家拉伸',td:1,
+pm:{s:1,r:'10分钟',rs:0},pc:{s:1,r:'10分钟',rs:0},cp:{s:1,r:'5分钟',rs:0},
+st:[{i:'🧘',t:'全家一起静态拉伸'},{i:'💡',t:'每个部位30秒'}]},
+
+// ========== 专项分组：头前倾矫正 ==========
+fh_neck_str:{vid:'https://youtu.be/t8TZyRIpXfY',nm:'颈部侧面拉伸',bd:'头前倾',eq:'无',t:'posture',a:1,c:1,cn:'脖子拉拉',img:'img/neck_stretch.png',
+pm:{s:2,r:'30秒每侧',rs:15},pc:{s:2,r:'30秒每侧',rs:15},cp:{s:1,r:'20秒每侧',rs:15},
+st:[{i:'🧍',t:'坐姿，头缓慢侧倾向一侧'},{i:'🤲',t:'同侧手轻压头部加深拉伸'},{i:'⏱️',t:'每侧保持30秒'},{i:'💡',t:'放松上斜方肌'}]},
+fh_neck_rot:{img:'img/neck_rot.png',vid:'https://youtu.be/uXUx-Q3z780',nm:'颈部旋转活动',bd:'头前倾',eq:'无',t:'posture',a:1,c:1,cn:'转头看',
+pm:{s:1,r:'10次每侧',rs:0},pc:{s:1,r:'10次每侧',rs:0},cp:{s:1,r:'8次每侧',rs:0},
+st:[{i:'🔄',t:'缓慢将头转向左侧至极限'},{i:'⏱️',t:'保持2秒'},{i:'🔄',t:'转向右侧'},{i:'⚠️',t:'动作要慢，不要猛转'}]},
+fh_buffalo:{img:'img/buffalo.png',vid:'https://youtu.be/fJywDb-kxQ0',nm:'富贵包拉伸',bd:'头前倾',eq:'无',t:'posture',a:1,c:0,
+pm:{s:2,r:'30秒',rs:15},pc:{s:2,r:'30秒',rs:15},
+st:[{i:'🧍',t:'站立，双手交叉放脑后'},{i:'⬇️',t:'下巴收紧，头部微微下压'},{i:'🌬️',t:'深呼吸，感受颈后拉伸'},{i:'⭐',t:'专门针对富贵包/颈后隆起'}]},
+fh_deep_flex:{img:'img/deep_flex.png',vid:'https://youtu.be/fJywDb-kxQ0',nm:'颈深层屈肌训练',bd:'头前倾',eq:'瑜伽垫',t:'posture',a:1,c:0,
+pm:{s:3,r:'10秒x10次',rs:30},pc:{s:2,r:'10秒x10次',rs:30},
+st:[{i:'🛋️',t:'仰卧，微微抬头（不离开地面太多）'},{i:'💪',t:'感受颈前深层肌肉发力'},{i:'⏱️',t:'保持10秒，重复10次'},{i:'💡',t:'强化颈深屈肌，抵消前倾'}]},
+
+// ========== 专项分组：圆肩驼背矫正 ==========
+rd_scap_push:{vid:'https://youtu.be/wZ6oIV1tKH4',nm:'肩胛俯卧撑',bd:'圆肩驼背',eq:'无',t:'posture',a:1,c:1,cn:'推推背',img:'img/scapula_pushup.png',
+pm:{s:3,r:12,rs:30},pc:{s:2,r:12,rs:30},cp:{s:2,r:8,rs:30},
+st:[{i:'🤲',t:'俯卧撑起始位（手臂伸直）'},{i:'⬇️',t:'不弯肘，肩胛骨向内收拢（下沉）'},{i:'⬆️',t:'肩胛骨向外推开（背部拱起）'},{i:'💡',t:'只动肩胛不弯肘，强化前锯肌'}]},
+rd_thoracic:{img:'img/thoracic_rot.png',vid:'https://youtu.be/wZ6oIV1tKH4',nm:'胸椎旋转（四点跪）',bd:'圆肩驼背',eq:'瑜伽垫',t:'posture',a:1,c:1,cn:'转转身',
+pm:{s:2,r:'10次每侧',rs:30},pc:{s:2,r:'10次每侧',rs:30},cp:{s:2,r:'8次每侧',rs:30},
+st:[{i:'🧎',t:'四点跪姿'},{i:'🤲',t:'一只手放后脑'},{i:'🔄',t:'带手肘旋转胸椎向上打开'},{i:'💡',t:'改善胸椎活动度，解决驼背'}]},
+rd_chest_open:{img:'img/door_stretch.png',vid:'https://youtu.be/wZ6oIV1tKH4',nm:'开肩拉伸（门框）',bd:'圆肩驼背',eq:'无',t:'posture',a:1,c:0,
+pm:{s:2,r:'30秒每侧',rs:15},pc:{s:2,r:'30秒每侧',rs:15},
+st:[{i:'🚪',t:'手臂90度撑在门框上'},{i:'🦵',t:'身体前倾至感受胸肌拉伸'},{i:'⏱️',t:'每侧保持30秒'},{i:'💡',t:'打开过紧的胸肌，改善圆肩'}]},
+rd_prone_y:{vid:'https://youtu.be/wZ6oIV1tKH4',nm:'俯卧Y字抬起',bd:'圆肩驼背',eq:'瑜伽垫',t:'posture',a:1,c:1,cn:'超人Y字',img:'img/superman.png',
+pm:{s:2,r:10,rs:30},pc:{s:2,r:10,rs:30},cp:{s:2,r:8,rs:30},
+st:[{i:'🛋️',t:'俯卧，双臂伸直向前（Y形）'},{i:'⬆️',t:'抬起双臂和上胸离地'},{i:'⏱️',t:'保持2秒，挤压肩胛'},{i:'💡',t:'强化下斜方肌，改善驼背'}]},
+
+// ========== 专项分组：外八改善 ==========
+oe_hip_int:{vid:'https://youtu.be/EGqceKdXr2w',nm:'髋内旋拉伸',bd:'外八改善',eq:'瑜伽垫',t:'posture',a:1,c:0,img:'img/hip_circle.png',
+pm:{s:2,r:'30秒每侧',rs:15},pc:{s:2,r:'30秒每侧',rs:15},
+st:[{i:'🦵',t:'坐姿，双腿屈膝脚掌着地'},{i:'🔄',t:'一侧膝盖向内倒'},{i:'⏱️',t:'感受髋外旋肌拉伸，保持30秒'},{i:'💡',t:'改善外八的关键：增加髋内旋'}]},
+oe_tibialis:{img:'img/tibialis.png',vid:'https://youtu.be/EGqceKdXr2w',nm:'胫骨前肌强化',bd:'外八改善',eq:'无',t:'posture',a:1,c:0,
+pm:{s:3,r:15,rs:30},pc:{s:3,r:15,rs:30},
+st:[{i:'🦵',t:'坐姿，脚掌着地'},{i:'⬆️',t:'脚尖向上翘起（踝背屈）'},{i:'⏱️',t:'保持2秒放下'},{i:'💡',t:'强化胫前肌，改善足部外翻'}]},
+oe_ankle:{vid:'https://youtu.be/EGqceKdXr2w',nm:'踝关节绕环',bd:'外八改善',eq:'无',t:'posture',a:1,c:1,cn:'画圆圈',img:'img/ankle_circle.png',
+pm:{s:2,r:'10圈每侧',rs:15},pc:{s:2,r:'10圈每侧',rs:15},cp:{s:1,r:'8圈每侧',rs:15},
+st:[{i:'🦵',t:'单脚站立或坐姿'},{i:'🔄',t:'另一只脚踝顺时针画圈10次'},{i:'🔄',t:'逆时针画圈10次'},{i:'💡',t:'改善踝关节灵活性'}]},
+oe_single_leg:{img:'img/single_leg.png',vid:'https://youtu.be/EGqceKdXr2w',nm:'单腿站立训练',bd:'外八改善',eq:'无',t:'posture',a:1,c:1,cn:'金鸡独立',
+pm:{s:2,r:'30秒每侧',rs:15},pc:{s:2,r:'30秒每侧',rs:15},cp:{s:2,r:'15秒每侧',rs:15},
+st:[{i:'🦩',t:'单腿站立，注意脚尖朝前'},{i:'👀',t:'观察膝盖是否内扣或外翻'},{i:'💡',t:'训练足弓和髋部稳定'}]},
+
+// ========== 专项分组：骨盆前倾矫正 ==========
+pt_hip_flex:{vid:'https://youtu.be/sEhqQon9Fwk',nm:'跪姿髋屈肌拉伸',bd:'骨盆前倾',eq:'瑜伽垫',t:'posture',a:1,c:0,img:'img/hip_flexor.png',
+pm:{s:2,r:'45秒每侧',rs:15},pc:{s:2,r:'45秒每侧',rs:15},
+st:[{i:'🧎',t:'单膝跪地，前腿屈膝90度'},{i:'⬇️',t:'髋部前推，感受后腿髋前部拉伸'},{i:'🌬️',t:'深呼吸加深拉伸'},{i:'⭐',t:'骨盆前倾的关键拉伸动作'}]},
+pt_glute_act:{img:'img/fire_hydrant.png',vid:'https://youtu.be/sEhqQon9Fwk',nm:'臀肌激活（消防栓）',bd:'骨盆前倾',eq:'瑜伽垫',t:'posture',a:1,c:1,cn:'小狗抬腿',
+pm:{s:3,r:'12每侧',rs:30},pc:{s:3,r:'12每侧',rs:30},cp:{s:2,r:'8每侧',rs:30},
+st:[{i:'🐕',t:'四点跪姿'},{i:'🦵',t:'一侧腿向外侧抬起（膝盖保持弯曲）'},{i:'💪',t:'挤压臀肌，保持2秒'},{i:'💡',t:'激活因骨盆前倾而薄弱的臀肌'}]},
+pt_yoga_brick:{img:'img/yoga_brick.png',vid:'https://youtu.be/sEhqQon9Fwk',nm:'瑜伽砖骨盆矫正',bd:'骨盆前倾',eq:'瑜伽砖',t:'posture',a:1,c:0,
+pm:{s:1,r:'3分钟',rs:0},pc:{s:1,r:'3分钟',rs:0},
+st:[{i:'🧱',t:'仰卧，瑜伽砖放在骶骨下方'},{i:'🦵',t:'双腿伸直或屈膝'},{i:'🌬️',t:'放松，让重力帮助骨盆回正'},{i:'⏱️',t:'保持3分钟'}]},
+pt_bridge_hold:{vid:'https://youtu.be/ZhjAlksu06w',nm:'臀桥保持',bd:'骨盆前倾',eq:'瑜伽垫',t:'posture',a:1,c:1,cn:'桥桥不动',img:'img/glute_bridge2.png',
+pm:{s:3,r:'20秒',rs:30},pc:{s:3,r:'20秒',rs:30},cp:{s:2,r:'15秒',rs:30},
+st:[{i:'🤲',t:'臀桥顶部位置'},{i:'💪',t:'挤压臀肌，保持不动'},{i:'⏱️',t:'保持20秒'},{i:'💡',t:'强化臀肌控制骨盆位置'}]},
+
+// ========== 专项分组：肩颈拉伸 ==========
+sn_upper_trap:{img:'img/upper_trap.png',vid:'https://youtu.be/t8TZyRIpXfY',nm:'上斜方肌拉伸',bd:'肩颈拉伸',eq:'无',t:'posture',a:1,c:1,cn:'拉脖子',
+pm:{s:2,r:'30秒每侧',rs:15},pc:{s:2,r:'30秒每侧',rs:15},cp:{s:1,r:'20秒每侧',rs:15},
+st:[{i:'🧍',t:'头缓慢侧倾，耳朝肩'},{i:'🤲',t:'同侧手轻轻下压增加拉伸'},{i:'🌬️',t:'深呼吸放松'},{i:'💡',t:'15分钟肩颈拉伸的核心动作'}]},
+sn_levator:{img:'img/levator.png',vid:'https://youtu.be/t8TZyRIpXfY',nm:'肩胛提肌拉伸',bd:'肩颈拉伸',eq:'无',t:'posture',a:1,c:0,
+pm:{s:2,r:'30秒每侧',rs:15},pc:{s:2,r:'30秒每侧',rs:15},
+st:[{i:'🧍',t:'头转向一侧45度'},{i:'⬇️',t:'下巴向下，看向腋窝方向'},{i:'🤲',t:'同侧手辅助加深'},{i:'💡',t:'释放肩胛提肌，缓解颈肩僵硬'}]},
+sn_shoulder_roll:{img:'img/shoulder_roll.png',vid:'https://youtu.be/t8TZyRIpXfY',nm:'肩部绕环',bd:'肩颈拉伸',eq:'无',t:'posture',a:1,c:1,cn:'画圈圈',td:1,
+pm:{s:1,r:'10圈x2方向',rs:0},pc:{s:1,r:'10圈x2方向',rs:0},cp:{s:1,r:'8圈x2方向',rs:0},
+st:[{i:'🔄',t:'双肩向前绕圈10次'},{i:'🔄',t:'再向后绕圈10次'},{i:'💡',t:'放松肩部，适合每小时做一次'}]},
+
+// ========== 专项分组：髋部灵活 ==========
+hp_hip_circle:{vid:'https://www.youtube.com/watch?v=qyhIwW3T5XQ',nm:'站姿髋部绕环',bd:'髋部灵活',eq:'无',t:'posture',a:1,c:1,cn:'扭扭腰',img:'img/hip_circle.png',
+pm:{s:2,r:'10圈每侧',rs:15},pc:{s:2,r:'10圈每侧',rs:15},cp:{s:1,r:'8圈每侧',rs:15},
+st:[{i:'🧍',t:'单腿站立'},{i:'🔄',t:'另一腿屈膝，髋部画大圈'},{i:'💡',t:'充分活动髋关节'}]},
+hp_deep_sqt:{vid:'https://www.youtube.com/watch?v=_BQVGDmnyQI',img:'img/deep_squat.png',nm:'深蹲蹲坐停留',bd:'髋部灵活',eq:'无',t:'posture',a:1,c:1,cn:'蹲蹲',
+pm:{s:2,r:'30秒',rs:15},pc:{s:2,r:'30秒',rs:15},cp:{s:1,r:'15秒',rs:15},
+st:[{i:'🦵',t:'脚略宽于肩，脚尖外转15度'},{i:'⬇️',t:'蹲到最低，双肘顶膝盖内侧'},{i:'🌬️',t:'深呼吸放松，保持30秒'},{i:'💡',t:'世界上最好的髋部热身'}]},
+
+// ========== 专项分组：腹部燃脂 ==========
+ab_mt_climb:{vid:'https://youtu.be/mMkczrXZ2cQ',nm:'登山者',bd:'腹部燃脂',eq:'无',t:'accessory',a:1,c:1,cn:'爬山',img:'img/mountain_climber.png',
+pm:{s:3,r:'30秒',rs:30},pc:{s:3,r:'30秒',rs:20},cp:{s:2,r:'20秒',rs:30},
+st:[{i:'🤲',t:'俯卧撑起始位'},{i:'🦵',t:'交替将膝盖拉向胸口'},{i:'🏃',t:'速度越快燃脂越强'},{i:'💡',t:'核心+有氧双重燃脂'}]},
+ab_bicycle:{vid:'https://youtu.be/mMkczrXZ2cQ',nm:'自行车卷腹',bd:'腹部燃脂',eq:'瑜伽垫',t:'accessory',a:1,c:1,cn:'蹬自行车',img:'img/bicycle_crunch.png',
+pm:{s:3,r:'20次',rs:30},pc:{s:3,r:'20次',rs:20},cp:{s:2,r:'12次',rs:30},
+st:[{i:'🛋️',t:'仰卧，双手放耳后'},{i:'🔄',t:'对侧手肘碰膝盖，像蹬自行车'},{i:'💡',t:'训练腹斜肌+腹直肌'}]},
+ab_russian:{vid:'https://youtu.be/mMkczrXZ2cQ',nm:'俄罗斯转体',bd:'腹部燃脂',eq:'哑铃（轻）',t:'accessory',a:1,c:0,img:'img/russian_twist.png',
+pm:{s:3,r:'20次',rs:30},pc:{s:3,r:'20次',rs:20},
+st:[{i:'🛋️',t:'坐姿，身体后倾45度，脚离地'},{i:'🤲',t:'持轻哑铃，左右旋转'},{i:'💡',t:'强化腹斜肌和核心旋转力'}]},
+ab_jj:{vid:'https://youtu.be/mMkczrXZ2cQ',nm:'开合跳',bd:'腹部燃脂',eq:'无',t:'accessory',a:1,c:1,cn:'开合跳',td:1,img:'img/jumping_jack.png',
+pm:{s:3,r:'30秒',rs:20},pc:{s:3,r:'30秒',rs:15},cp:{s:2,r:'20秒',rs:20},
+st:[{i:'🧍',t:'站姿，双脚并拢'},{i:'🤸',t:'跳起同时手脚打开'},{i:'🤸',t:'再跳回并拢'},{i:'💡',t:'经典燃脂热身动作'}]},
+
+// ========== 专项分组：臀部训练 ==========
+gl_kickback:{vid:'https://youtu.be/7IOKtKAq64Y',nm:'臀部后踢',bd:'臀部训练',eq:'瑜伽垫',t:'accessory',a:1,c:1,cn:'小马踢',img:'img/glute_kickback.png',
+pm:{s:3,r:'12每侧',rs:30},pc:{s:3,r:'15每侧',rs:20},cp:{s:2,r:'8每侧',rs:30},
+st:[{i:'🧎',t:'四点跪姿'},{i:'🦵',t:'一侧腿向后上方踢起'},{i:'💪',t:'顶峰挤压臀肌'},{i:'🌬️',t:'缓慢放回'}]},
+gl_sumo:{vid:'https://youtu.be/7IOKtKAq64Y',nm:'相扑深蹲',bd:'臀部训练',eq:'哑铃',t:'accessory',a:1,c:0,img:'img/sumo_squat.png',
+pm:{s:3,r:'12-15',rs:60},pc:{s:3,r:15,rs:30},
+st:[{i:'🦵',t:'双脚宽站位，脚尖外转45度'},{i:'🤲',t:'双手持一个哑铃于身前'},{i:'⬇️',t:'下蹲至大腿平行'},{i:'💡',t:'重点训练臀肌和内收肌'}]},
+gl_step:{vid:'https://youtu.be/7IOKtKAq64Y',nm:'哑铃登阶',bd:'臀部训练',eq:'哑铃+Bench',t:'accessory',a:1,c:0,img:'img/step_up.png',
+pm:{s:3,r:'10每侧',rs:60},pc:{s:3,r:'12每侧',rs:30},
+st:[{i:'🤲',t:'持哑铃，面对Bench'},{i:'🦵',t:'一脚踏上，推起至站直'},{i:'⬇️',t:'缓慢放回'},{i:'💡',t:'单腿发力，强化臀肌'}]},
+
+// ========== 专项分组：久坐缓解 ==========
+sit_hip_open:{img:'img/sit_open.png',vid:'https://youtu.be/sxnhHRgdtE0',nm:'坐姿髋部打开',bd:'久坐缓解',eq:'无',t:'posture',a:1,c:0,
+pm:{s:1,r:'60秒',rs:0},pc:{s:1,r:'60秒',rs:0},
+st:[{i:'🧍',t:'坐在椅子上'},{i:'🦵',t:'一只脚踝放另一侧膝盖上（翘二郎腿式）'},{i:'⬇️',t:'身体前倾增加拉伸'},{i:'💡',t:'随时可做的髋部放松'}]},
+sit_chest_open:{img:'img/sit_expand.png',vid:'https://youtu.be/sxnhHRgdtE0',nm:'坐姿扩胸',bd:'久坐缓解',eq:'无',t:'posture',a:1,c:1,cn:'展翅',
+pm:{s:2,r:'10次',rs:15},pc:{s:2,r:'10次',rs:15},cp:{s:1,r:'8次',rs:15},
+st:[{i:'🧍',t:'坐姿，双手放脑后'},{i:'💨',t:'呼气时手肘向后打开，挺胸'},{i:'🌬️',t:'吸气回到中间'},{i:'💡',t:'每小时做一组，对抗久坐含胸'}]},
+sit_lumbar:{img:'img/lumbar_str.png',vid:'https://youtu.be/sxnhHRgdtE0',nm:'腰椎拉伸（抱膝）',bd:'久坐缓解',eq:'瑜伽垫',t:'posture',a:1,c:1,cn:'抱球球',
+pm:{s:2,r:'30秒',rs:15},pc:{s:2,r:'30秒',rs:15},cp:{s:1,r:'20秒',rs:15},
+st:[{i:'🛋️',t:'仰卧'},{i:'🤲',t:'双手抱膝拉向胸口'},{i:'🔄',t:'轻轻左右滚动'},{i:'💡',t:'放松下背部，缓解久坐腰酸'}]},
+
+// ========== 其他补充动作 ==========
+ex_rev_nordic:{img:'img/rev_nordic.png',vid:'https://youtu.be/sSfrZDolbRQ',nm:'反向北欧弯举',bd:'腿（前侧）',eq:'瑜伽垫',t:'accessory',a:1,c:0,
+pm:{s:3,r:'6-8',rs:60},pc:{s:3,r:8,rs:45},
+st:[{i:'🧎',t:'跪姿，身体挺直'},{i:'🌬️',t:'身体缓慢向后倾斜（保持髋部伸直）'},{i:'💨',t:'到达极限后用手推回'},{i:'⭐',t:'强化股四头肌，改善股直肌紧绷'}]},
+ex_chest_dip:{vid:'https://www.youtube.com/watch?v=9vKlFeQg3nM',img:'img/dip.png',nm:'双杠/Bench臂屈伸',bd:'胸',eq:'Bench',t:'accessory',a:1,c:0,img:'img/chest_dip.png',
+pm:{s:3,r:'10-12',rs:60},pc:{s:3,r:12,rs:30},
+st:[{i:'🤲',t:'双手撑在Bench边缘，脚向前伸'},{i:'🌬️',t:'吸气弯肘下降至上臂平行'},{i:'💨',t:'呼气推起'},{i:'💡',t:'训练三头和胸下部'}]},
+ex_wall_sit:{vid:'https://www.youtube.com/watch?v=1bh43DdhhPg',img:'img/wall_squat.png',nm:'靠墙静蹲',bd:'腿',eq:'无',t:'accessory',a:1,c:1,cn:'靠墙坐',
+pm:{s:3,r:'30-60秒',rs:45},pc:{s:3,r:'30-60秒',rs:30},cp:{s:2,r:'20秒',rs:30},
+st:[{i:'🧍',t:'背靠墙，屈膝下蹲至大腿平行'},{i:'⏱️',t:'保持不动'},{i:'💡',t:'等长训练，强化股四头肌'}]},
+};
+
+// ===== WEEKLY PLANS =====
+const WP={
+dad:[
+{day:'一',title:'胸 + 三头',ex:['ch_press','ch_fly','ch_squeeze','ar_over','ar_skull','co_dead'],pos:['ps_chin','bk_face'],cardio:'Zone 2 跑步 10-15分钟'},
+{day:'二',title:'背 + 二头',ex:['bk_pull','bk_row','bk_trx','ar_curl','ar_ham','gr_squeeze'],pos:['ps_wall'],cardio:'Zone 2 跑步 10-15分钟'},
+{day:'三',title:'肩 + 腹',ex:['sh_press','sh_lat','sh_rear','co_hang','co_plank','sh_extrot'],pos:['ps_chin','ps_ytwl'],cardio:'Zone 2 跑步 10-15分钟'},
+{day:'四',title:'腿（前侧）+ 小腿',ex:['lg_sqt','lg_bulg','lg_lunge','lg_calf','co_dead'],pos:['ps_cat'],cardio:'Zone 2 跑步 10-15分钟'},
+{day:'五',title:'手臂 + 握力 + 颈部',ex:['ar_curl','ar_ham','ar_over','ar_skull','gr_farmer','gr_hang','nk_iso'],pos:['ps_wall'],cardio:null},
+{day:'六',title:'腿（后侧+臀）',ex:['lg_rdl','lg_bridge','lg_calf','co_hang','co_side'],pos:['ps_chin'],cardio:'Zone 2 跑步 10-15分钟'},
+{day:'日',title:'休息 · 柔韧 · 站桩 · 家庭共练',ex:['fl_butter','fl_frog','fl_90','fl_split_m','tj_wuji'],pos:['ps_cat','ps_wall'],cardio:'轻蹦床',rest:true}
+],
+mom:[
+{day:'一',title:'上肢循环',ex:['sh_press','bk_trx','ch_push','bk_face'],cardio:'椭圆机 15分钟'},
+{day:'二',title:'下肢循环',ex:['lg_sqt','lg_rdl','lg_bridge','lg_calf'],cardio:'跳绳 10分钟'},
+{day:'三',title:'全身循环',ex:['ch_push','bk_row','lg_sqt','co_plank','sh_lat'],cardio:'蹦床 15分钟'},
+{day:'四',title:'上肢塑形',ex:['sh_press','ch_fly','bk_trx','ar_curl'],cardio:'椭圆机 15分钟'},
+{day:'五',title:'下肢塑形 + 拳击',ex:['lg_bulg','lg_rdl','lg_bridge','co_hang'],cardio:'拳击有氧 15分钟'},
+{day:'六',title:'有氧 + 恢复',ex:['co_plank','ps_cat','ps_wall','fl_hamstr'],cardio:'瑜伽拉伸 20分钟',rest:true},
+{day:'日',title:'休息 · 家庭共练',ex:[],cardio:null,rest:true}
+],
+evan:[
+{day:'一',title:'体态矫正（背部+核心）',ex:['cd_super','bk_face','co_dead','cd_bird','ps_chin','ps_wall']},
+{day:'三',title:'协调 + 平衡 + 趣味',ex:['cd_bear','cd_flam','co_plank','lc_frog','ps_cat']},
+{day:'五',title:'体态矫正（肩胛+柔韧）',ex:['ps_ytwl','bk_face','cd_super','ps_wall','ps_chin','fl_hamstr']},
+{day:'六',title:'蹦床 + 趣味运动',ex:['cd_bear','cd_flam','lc_frog'],cardio:'蹦床 15分钟'},
+{day:'日',title:'家庭共练',ex:['ps_cat','cd_flam','fm_challenge'],rest:true}
+],
+luca:[
+{day:'随时',title:'动物模仿游戏 🐸',ex:['lc_frog','cd_bear','lc_crab','cd_flam','lc_mirror']},
+{day:'随时',title:'蹦床游戏 🤸',ex:['tr_bounce','lc_frog'],cardio:'蹦床 5-10分钟'},
+{day:'随时',title:'节奏游戏 🎵',ex:['lc_freeze','lc_mirror','cd_flam']},
+{day:'日',title:'全家一起玩！👨‍👩‍👧‍👦',ex:['cd_flam','lc_frog','ps_cat','lc_tree','fm_challenge','fm_stretch'],rest:true}
+]};
+
+// ===== STATE =====
+let cm='dad',cp='pgToday';
+let es={el:[],ci:0,cs:1,ti:null,logs:[],st:0,pt:''};
+const gs=()=>{try{return JSON.parse(localStorage.getItem('ff_d')||'{}')}catch(e){return{}}};
+const ss=d=>localStorage.setItem('ff_d',JSON.stringify(d));
+const gm=()=>M.find(m=>m.id===cm);
+const dow=()=>['日','一','二','三','四','五','六'][new Date().getDay()];
+let svY=0,modalCount=0;
+const oM=id=>{
+  if(modalCount===0){svY=window.scrollY;document.body.classList.add('modal-open');document.body.style.top=`-${svY}px`}
+  modalCount++;document.getElementById(id).classList.add('show');
+};
+const cM=id=>{
+  document.getElementById(id).classList.remove('show');
+  modalCount=Math.max(0,modalCount-1);
+  if(modalCount===0){document.body.classList.remove('modal-open');document.body.style.top='';window.scrollTo(0,svY)}
+};
+const pH=['pgToday'];
+const push=p=>{if(pH[pH.length-1]!==p)pH.push(p)};
+function goBack(){
+  for(const id of['detailModal','memberModal','pickerModal','paramModal']){const el=document.getElementById(id);if(el&&el.classList.contains('show')){cM(id);return}}
+  if(pH.length>1){pH.pop();nav(pH[pH.length-1],true)}
+}
+
+// ===== NAV =====
+document.querySelectorAll('.ni').forEach(n=>n.addEventListener('click',function(){nav(this.dataset.p)}));
+function nav(p,back){
+  document.querySelectorAll('.pg').forEach(x=>x.classList.remove('act'));
+  document.getElementById(p).classList.add('act');
+  document.querySelectorAll('.ni').forEach(x=>x.classList.remove('act'));
+  document.querySelector(`[data-p="${p}"]`)?.classList.add('act');
+  cp=p;if(!back)push(p);window.scrollTo(0,0);
+  if(p==='pgToday')rToday();if(p==='pgPlan')rPlan();if(p==='pgLib')rLib();if(p==='pgProg')rProg();if(p==='pgSet')rSet();
+}
+
+// ===== MEMBER =====
+function showMM(){
+  document.getElementById('memberList').innerHTML=M.map(m=>`
+    <div class="mopt ${m.id===cm?'sel':''}" onclick="selM('${m.id}')">
+      <span class="mav">${m.av}</span><div><div class="mn">${m.name}</div><div class="mg">${m.goal}</div></div>
+    </div>`).join('');
+  oM('memberModal');
+}
+function selM(id){cm=id;cM('memberModal');updBadge();rToday()}
+document.getElementById('memberModal').addEventListener('click',function(e){if(e.target===this)cM('memberModal')});
+function updBadge(){
+  const m=gm();
+  document.getElementById('bAv').textContent=m.av;document.getElementById('bNm').textContent=m.name;
+  document.getElementById('pAv').textContent=m.av;document.getElementById('pNm').textContent=m.name;
+  document.getElementById('lAv').textContent=m.av;document.getElementById('lNm').textContent=m.name;
+  document.body.classList.toggle('luca',cm==='luca');
+}
+
+// ===== CUSTOM PLANS =====
+const gCP=id=>{const s=gs();return s[`cp_${id}`]||null};
+const sCP=(id,p)=>{const s=gs();s[`cp_${id}`]=p;ss(s)};
+const gAP=id=>gCP(id)||WP[id]||[];
+function getTodayPlan(){const d=dow(),ps=gAP(cm);let p=ps.find(x=>x.day===d);if(!p&&cm==='luca')p=ps[0];return p}
+
+// ===== PARAMS =====
+function gP(ex,id,plan){
+  if(plan&&plan.cP&&id&&plan.cP[id])return plan.cP[id];
+  if(cm==='evan'||cm==='luca')return ex.cp||{s:2,r:10,rs:30};
+  if(cm==='mom')return ex.pc||ex.pm||{s:3,r:12,rs:30};
+  return ex.pm||{s:4,r:10,rs:60};
+}
+
+// ===== RENDER TODAY =====
+function rToday(){
+  updBadge();const m=gm(),d=dow(),plan=getTodayPlan(),c=document.getElementById('todayCt');
+  if(!plan){c.innerHTML=`<div class="hero"><div class="gr">今天是星期${d}</div><div class="pt">今天没有计划</div><div class="pm">享受休息日吧！</div></div>`;return}
+  const ec=plan.ex.length+(plan.pos||[]).length,isL=cm==='luca';
+  let h=`<div class="hero"><div class="gr">${isL?'嗨 Luca！今天想玩什么？':m.name+'，今天是星期'+d}</div><div class="pt">${plan.title}</div><div class="pm">${ec}个动作${plan.cardio?' · '+plan.cardio:''}${plan.rest?' · 恢复日':''}</div>${plan.ex.length>0?'<button class="sbtn" onclick="startTr()">开始训练</button>':''}</div>`;
+  // Modes - clickable to filter/navigate
+  h+=`<div class="cd"><div class="ct">训练模式</div><div>${m.modes.map(md=>{
+    const modeMap={'增肌':'胸,背,肩,手臂,腿,腹','力量':'胸,背,腿','姿态改善':'姿态','开胯/横叉':'柔韧',
+    'Zone 2':'有氧','拳击有氧':'拳击','拳击燃脂':'拳击','太极/站桩':'站桩,太极','家庭共练':'全身,恢复',
+    '减脂':'胸,背,肩,腿,腹','塑形':'胸,背,肩,腿','有氧':'有氧','柔韧恢复':'柔韧,恢复',
+    '体态改善':'姿态,背','核心协调':'核心,协调,平衡','趣味运动':'全身,协调',
+    '蹦床':'有氧','柔韧':'柔韧','趣味运动':'全身','家庭互动':'全身','蹦床游戏':'有氧',
+    '动作模仿':'协调','节奏平衡':'节奏,平衡','拉伸放松':'拉伸,恢复'};
+    return`<span class="mode-btn" onclick="goToLib('${modeMap[md]||md}')">${md}</span>`}).join('')}</div></div>`;
+  if(plan.ex.length>0){
+    h+='<div class="cd"><div class="ct">训练动作</div>';
+    plan.ex.forEach((id,i)=>{const ex=E[id];if(!ex)return;const nm=(cm==='evan'||cm==='luca')&&ex.cn?ex.cn:ex.nm;const p=gP(ex,id,plan);
+    const tl=ex.t==='primary'?'核心':ex.t==='posture'?'姿态':ex.t==='fun'?'趣味':'辅助';
+    h+=`<div class="ei" onclick="showDetail('${id}')"><div class="en">${i+1}</div><div class="eif"><div class="enm">${nm}</div><div class="edt">${p.s}组×${p.r} · 休息${p.rs}秒</div></div><span class="ebg ${ex.t==='primary'?'core':''}">${tl}</span></div>`});
+    h+='</div>'}
+  if(plan.pos&&plan.pos.length>0){
+    h+='<div class="cd"><div class="ct">姿态矫正（热身）</div>';
+    plan.pos.forEach((id)=>{const ex=E[id];if(!ex)return;const nm=cm==='evan'&&ex.cn?ex.cn:ex.nm;
+    h+=`<div class="ei" onclick="showDetail('${id}')"><div class="en" style="background:var(--warn)">P</div><div class="eif"><div class="enm">${nm}</div><div class="edt">姿态矫正</div></div></div>`});
+    h+='</div>'}
+  if(plan.cardio)h+=`<div class="cd"><div class="ct">有氧训练</div><div class="ei"><div class="en" style="background:var(--ok)">🏃</div><div class="eif"><div class="enm">${plan.cardio}</div></div></div></div>`;
+  if(isL){const s=gs(),stars=s.luca_stars||0;h+=`<div class="cd" style="text-align:center"><div class="ct">我的星星</div><div style="font-size:24px;color:#F39C12">${'⭐'.repeat(Math.min(stars,20))}${stars===0?'开始运动获得星星！':''}</div><div style="font-size:13px;color:var(--txt2)">已获得 ${stars} 颗星星</div></div>`}
+  c.innerHTML=h;
+}
+
+// ===== EXERCISE DETAIL =====
+function showDetail(id){
+  const ex=E[id];if(!ex)return;
+  const nm=(cm==='evan'||cm==='luca')&&ex.cn?ex.cn:ex.nm;
+  const plan=getTodayPlan(),p=gP(ex,id,plan);
+  let h=`<div class="mt">${nm}</div>`;
+  if(ex.img)h+=`<div style="text-align:center;margin:8px 0"><img src="${ex.img}" alt="${nm}" style="max-width:100%;border-radius:8px;background:#f8f9fa"></div>`;
+  else if(ex.icon)h+=`<div style="text-align:center;margin:12px 0;font-size:64px">${ex.icon}</div>`;
+  h+=`<div style="display:flex;gap:12px;margin:12px 0;justify-content:center">
+    <div style="text-align:center;padding:8px 16px;background:#EBF5FB;border-radius:8px"><div style="font-size:18px;font-weight:700;color:var(--pri)">${p.s}</div><div style="font-size:11px;color:var(--txt2)">组</div></div>
+    <div style="text-align:center;padding:8px 16px;background:#EBF5FB;border-radius:8px"><div style="font-size:18px;font-weight:700;color:var(--pri)">${p.r}</div><div style="font-size:11px;color:var(--txt2)">次</div></div>
+    <div style="text-align:center;padding:8px 16px;background:#EBF5FB;border-radius:8px"><div style="font-size:18px;font-weight:700;color:var(--pri)">${p.rs}s</div><div style="font-size:11px;color:var(--txt2)">休息</div></div></div>`;
+  h+=`<div style="font-size:13px;color:var(--txt2);margin:8px 0">部位：${ex.bd} · 器材：${ex.eq}</div>`;
+  if(ex.vid)h+=`<a href="${ex.vid}" target="_blank" style="display:block;text-align:center;padding:10px;margin:8px 0;background:#FDEDEC;border-radius:8px;color:#E74C3C;font-weight:600;font-size:14px;text-decoration:none">▶ 观看教学视频</a>`;
+  if(ex.st){h+='<div style="margin:12px 0">';ex.st.forEach(s=>{h+=`<div class="step"><div class="step-i" style="background:${s.i==='⚠️'?'#FEF9E7':'#E8F8F5'}">${s.i}</div><div class="step-t">${s.t}</div></div>`});h+='</div>'}
+  h+=`<button class="btn bp" onclick="cM('detailModal')" style="margin-top:12px;width:100%">关闭</button>`;
+  document.getElementById('detailContent').innerHTML=h;oM('detailModal');
+}
+document.getElementById('detailModal').addEventListener('click',function(e){if(e.target===this)cM('detailModal')});
+
+// ===== TRAINING EXECUTION =====
+function startTr(){
+  const plan=getTodayPlan();if(!plan)return;
+  es={el:[...(plan.pos||[]),...plan.ex],ci:0,cs:1,ti:null,logs:[],st:Date.now(),pt:plan.title,plan};
+  nav('pgExec');rExec();
+}
+function rExec(){
+  const c=document.getElementById('execCt');
+  if(es.ci>=es.el.length){rComp();return}
+  const id=es.el[es.ci],ex=E[id];if(!ex){es.ci++;rExec();return}
+  const nm=(cm==='evan'||cm==='luca')&&ex.cn?ex.cn:ex.nm;
+  const p=gP(ex,id,es.plan),ts=p.s,isP=ex.t==='posture'||ex.t==='fun'||ex.t==='recovery';
+  const s=gs(),prev=s[`${cm}_${id}_last`];
+  let h=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+    <button class="btn bo" style="flex:0;padding:8px 16px;font-size:13px" onclick="exitTr()">退出</button>
+    <span style="font-size:13px;color:var(--txt2)">${es.ci+1}/${es.el.length}</span></div>
+    <div style="text-align:center;padding:16px 0"><div style="font-size:20px;font-weight:700">${nm}</div>
+    <div style="font-size:14px;color:var(--txt2);margin-top:4px">第 ${es.cs}/${ts} 组 · 目标 ${p.r}</div>
+    ${prev?`<div style="font-size:12px;color:var(--ok);margin-top:4px">上次：${prev}</div>`:''}</div>`;
+  if(ex.img)h+=`<div style="text-align:center;margin:8px 0"><img src="${ex.img}" alt="${nm}" style="max-width:100%;border-radius:8px;background:#f8f9fa"></div>`;
+  else if(ex.icon)h+=`<div style="text-align:center;margin:8px 0;font-size:56px">${ex.icon}</div>`;
+  h+=`<div style="text-align:center;margin:24px 0"><div class="td" id="tDisp">00:00</div><div class="tl" id="tLab">训练计时</div></div>`;
+  if(!isP)h+=`<div class="pr"><label>重量</label><input type="number" class="li" id="lW" placeholder="lb" inputmode="decimal"></div><div class="pr"><label>次数</label><input type="number" class="li" id="lR" placeholder="${p.r}" inputmode="numeric"></div>`;
+  h+=`<div style="display:flex;gap:12px;margin:16px 0"><button class="btn bs" onclick="compSet()">${es.cs<ts?'完成本组 ✓':'完成动作 ✓'}</button><button class="btn bo" onclick="skipEx()" style="flex:.5">跳过</button></div>`;
+  if(ex.vid)h+=`<a href="${ex.vid}" target="_blank" style="display:block;text-align:center;padding:10px;margin:8px 0;background:#FDEDEC;border-radius:8px;color:#E74C3C;font-weight:600;font-size:14px;text-decoration:none">▶ 观看教学视频</a>`;
+  if(ex.st){h+='<div style="background:#F8F9FA;border-radius:8px;padding:14px;margin:8px 0"><div style="font-size:14px;font-weight:700;color:var(--pri);margin-bottom:8px">📖 动作说明</div>';ex.st.forEach(s=>{h+=`<div class="step"><div class="step-i">${s.i}</div><div class="step-t">${s.t}</div></div>`});h+='</div>'}
+  c.innerHTML=h;startTimer();
+}
+function startTimer(){
+  if(es.ti)clearInterval(es.ti);let sec=0;const d=document.getElementById('tDisp'),l=document.getElementById('tLab');
+  l.textContent='训练计时';d.style.color='var(--pri)';
+  es.ti=setInterval(()=>{sec++;d.textContent=`${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`},1000);
+}
+function startRest(rs){
+  if(es.ti)clearInterval(es.ti);let rem=rs;const d=document.getElementById('tDisp'),l=document.getElementById('tLab');
+  l.textContent='组间休息';d.style.color='var(--warn)';d.textContent=`${String(Math.floor(rem/60)).padStart(2,'0')}:${String(rem%60).padStart(2,'0')}`;
+  es.ti=setInterval(()=>{rem--;d.textContent=`${String(Math.floor(rem/60)).padStart(2,'0')}:${String(rem%60).padStart(2,'0')}`;
+  if(rem<=0){clearInterval(es.ti);d.style.color='var(--ok)';d.textContent='00:00';l.textContent='休息结束！';setTimeout(()=>startTimer(),1000)}},1000);
+}
+function compSet(){
+  const id=es.el[es.ci],ex=E[id],p=gP(ex,id,es.plan),isP=ex.t==='posture'||ex.t==='fun'||ex.t==='recovery';
+  if(!isP){const w=document.getElementById('lW')?.value||'',r=document.getElementById('lR')?.value||p.r;
+  es.logs.push({id,set:es.cs,w,r});const s=gs();s[`${cm}_${id}_last`]=`${w?w+'lb×':''}${r}次`;ss(s)}
+  if(es.cs<p.s){es.cs++;startRest(p.rs||60);
+  const si=document.querySelector('[style*="第"]');
+  if(si&&si.textContent.includes('第'))si.textContent=`第 ${es.cs}/${p.s} 组 · 目标 ${p.r}`;
+  const wI=document.getElementById('lW'),rI=document.getElementById('lR');if(wI)wI.value='';if(rI)rI.value='';
+  }else{es.ci++;es.cs=1;if(es.ti)clearInterval(es.ti);rExec()}
+}
+function skipEx(){es.ci++;es.cs=1;if(es.ti)clearInterval(es.ti);rExec()}
+function exitTr(){if(es.ti)clearInterval(es.ti);nav('pgToday')}
+function rComp(){
+  if(es.ti)clearInterval(es.ti);const dur=Math.round((Date.now()-es.st)/60000),ec=es.el.length,sc=es.logs.length;
+  const s=gs();if(!s.hist)s.hist=[];s.hist.push({m:cm,d:new Date().toISOString().slice(0,10),t:es.pt,dur,ex:ec,sets:sc,logs:es.logs});
+  s[`${cm}_streak`]=(s[`${cm}_streak`]||0)+1;if(cm==='luca')s.luca_stars=(s.luca_stars||0)+1;ss(s);
+  const isL=cm==='luca';
+  document.getElementById('execCt').innerHTML=`<div class="cmp"><div class="cmp-i">${isL?'🌟':'💪'}</div><div class="cmp-t">${isL?'太棒了！':'训练完成！'}</div><div class="cmp-s">${isL?'你获得了一颗星星！':es.pt}</div><div class="cmp-st"><div class="cmp-v">训练时长：<strong>${dur}分钟</strong></div><div class="cmp-v">完成动作：<strong>${ec}个</strong></div>${!isL?`<div class="cmp-v">完成组数：<strong>${sc}组</strong></div>`:''}${isL?`<div class="cmp-v">星星总数：<strong>${s.luca_stars||1} ⭐</strong></div>`:''}</div><button class="btn bp" onclick="nav('pgToday')" style="max-width:200px;margin:0 auto">返回首页</button></div>`;
+}
+
+// ===== WEEKLY PLAN =====
+function rPlan(){
+  updBadge();const ps=gAP(cm),d=dow(),c=document.getElementById('planCt'),isCust=!!gCP(cm);
+  if(!ps||!ps.length){c.innerHTML='<div class="cd">暂无计划</div>';return}
+  let h='<div class="cd">';
+  ps.forEach((p,i)=>{const isT=p.day===d,isR=p.rest;
+  h+=`<div class="wk" onclick="editDay(${i})"><div class="wl ${isT?'tod':''} ${isR&&!isT?'rst':''}">${p.day==='随时'?'🎮':p.day}</div><div class="wc"><div class="wt">${p.title}</div><div class="wd">${p.ex.length}个动作${p.cardio?' · '+p.cardio:''}${isT?' · 📌今天':''}</div></div><span style="color:var(--txt2)">✏️</span></div>`});
+  h+='</div><div style="display:flex;gap:8px;margin-top:8px">';
+  h+=`<button class="btn bp" onclick="addDay()" style="flex:1">+ 添加训练日</button>`;
+  if(isCust)h+=`<button class="btn bo" onclick="resetPlan()" style="flex:1">恢复默认</button>`;
+  h+='</div>';c.innerHTML=h;
+}
+
+// ===== PLAN EDITING =====
+let eDI=-1,ePs=[];
+function ensCP(){if(!gCP(cm))sCP(cm,JSON.parse(JSON.stringify(WP[cm]||[])));return JSON.parse(JSON.stringify(gCP(cm)))}
+function editDay(i){ePs=ensCP();eDI=i;nav('pgEdit');rEdit()}
+function rEdit(){
+  const p=ePs[eDI];if(!p)return;const days=['一','二','三','四','五','六','日','随时'];
+  let h=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+    <button class="btn bo" style="flex:0;padding:8px 16px;font-size:13px" onclick="saveDay()">← 保存</button>
+    <button class="btn bd" style="flex:0;padding:8px 16px;font-size:13px" onclick="delDay()">删除</button></div>
+    <div class="cd"><div class="ct">基本信息</div>
+    <div class="pr"><label>星期</label><select id="eDSel" onchange="ePs[eDI].day=this.value">${days.map(d=>`<option value="${d}" ${p.day===d?'selected':''}>${d}</option>`).join('')}</select></div>
+    <div class="pr"><label>标题</label><input type="text" id="eDTitle" value="${p.title||''}" onchange="ePs[eDI].title=this.value"></div>
+    <div class="pr"><label>有氧</label><input type="text" id="eDCardio" value="${p.cardio||''}" placeholder="如：Zone 2 跑步 15分钟" onchange="ePs[eDI].cardio=this.value||null"></div>
+    <div style="display:flex;align-items:center;gap:10px;padding:8px 0"><input type="checkbox" id="eDRest" ${p.rest?'checked':''} onchange="ePs[eDI].rest=this.checked" style="width:20px;height:20px"><label for="eDRest" style="font-size:14px">休息日</label></div></div>
+    <div class="cd"><div class="ct">训练动作</div><div id="eExList"></div><button class="abtn" onclick="openPk('ex')">+ 添加训练动作</button></div>
+    <div class="cd"><div class="ct">姿态矫正（热身）</div><div id="ePosList"></div><button class="abtn" onclick="openPk('pos')">+ 添加姿态动作</button></div>
+    <button class="btn bs" onclick="saveDay()" style="width:100%;margin-top:12px">保存计划</button>`;
+  document.getElementById('editCt').innerHTML=h;rEditList();
+}
+function rEditList(){
+  const p=ePs[eDI];
+  const renderList=(list,elId,key)=>{const el=document.getElementById(elId);
+  if(!list||!list.length){el.innerHTML='<div style="padding:12px;text-align:center;color:var(--txt2);font-size:13px">还没有动作</div>';return}
+  el.innerHTML=list.map((id,i)=>{const ex=E[id];const nm=ex?((cm==='evan'||cm==='luca')&&ex.cn?ex.cn:ex.nm):id;
+  const cp=p.cP&&p.cP[id];const pr=cp||(ex?gP(ex,id,null):{s:3,r:10,rs:60});
+  return`<div class="eei"><span style="color:var(--txt2)">☰</span><div style="flex:1"><div class="exn">${nm}</div><div class="exp">${pr.s}组×${pr.r} · 休息${pr.rs}秒</div></div>
+  ${key==='ex'?`<button style="width:28px;height:28px;border-radius:50%;border:none;background:#EBF5FB;color:var(--pri);font-size:14px;cursor:pointer" onclick="editParam('${key}',${i})">⚙️</button>`:''}
+  ${i>0?`<button style="width:28px;height:28px;border-radius:50%;border:none;background:#EBF5FB;color:var(--pri);cursor:pointer" onclick="moveEx('${key}',${i},-1)">↑</button>`:'<div style="width:28px"></div>'}
+  ${i<list.length-1?`<button style="width:28px;height:28px;border-radius:50%;border:none;background:#EBF5FB;color:var(--pri);cursor:pointer" onclick="moveEx('${key}',${i},1)">↓</button>`:'<div style="width:28px"></div>'}
+  <button style="width:28px;height:28px;border-radius:50%;border:none;background:#FDEDEC;color:var(--err);font-size:16px;cursor:pointer" onclick="rmEx('${key}',${i})">×</button></div>`}).join('')};
+  renderList(p.ex,'eExList','ex');renderList(p.pos||[],'ePosList','pos');
+}
+function moveEx(k,i,d){const p=ePs[eDI],l=k==='pos'?(p.pos||[]):p.ex;const n=i+d;if(n<0||n>=l.length)return;[l[i],l[n]]=[l[n],l[i]];rEditList()}
+function rmEx(k,i){const p=ePs[eDI];if(k==='pos')p.pos.splice(i,1);else p.ex.splice(i,1);rEditList()}
+function saveDay(){const p=ePs[eDI];p.day=document.getElementById('eDSel').value;p.title=document.getElementById('eDTitle').value;p.cardio=document.getElementById('eDCardio').value||null;p.rest=document.getElementById('eDRest').checked;sCP(cm,ePs);nav('pgPlan')}
+function delDay(){if(!confirm('确定删除？'))return;ePs.splice(eDI,1);sCP(cm,ePs);nav('pgPlan')}
+function addDay(){const ps=ensCP();ps.push({day:'一',title:'新训练日',ex:[],pos:[],cardio:null,rest:false});sCP(cm,ps);ePs=ps;eDI=ps.length-1;nav('pgEdit');rEdit()}
+function resetPlan(){if(!confirm('恢复默认？自定义将丢失'))return;const s=gs();delete s[`cp_${cm}`];ss(s);rPlan()}
+
+// ===== EXERCISE PICKER =====
+let pkT='ex',pkF='';
+function openPk(t){pkT=t;pkF='';document.getElementById('pSearch').value='';rPkF();rPkL();oM('pickerModal')}
+function rPkF(){const bds=[...new Set(Object.values(E).map(e=>e.bd))];
+document.getElementById('pFilters').innerHTML=`<div class="pfi ${pkF===''?'act':''}" onclick="setPkF('')">全部</div>`+bds.map(b=>`<div class="pfi ${pkF===b?'act':''}" onclick="setPkF('${b}')">${b}</div>`).join('')}
+function setPkF(f){pkF=f;rPkF();rPkL()}
+function filterPk(){rPkL()}
+function rPkL(){
+  const q=document.getElementById('pSearch').value.toLowerCase(),m=gm(),c=document.getElementById('pList');
+  const ents=Object.entries(E).filter(([id,ex])=>{
+    if(m.type==='ch'&&!ex.c)return false;if(m.type==='td'&&!ex.td)return false;
+    if(pkF&&ex.bd!==pkF)return false;const nm=ex.cn||ex.nm;
+    if(q&&!nm.toLowerCase().includes(q)&&!ex.bd.toLowerCase().includes(q))return false;return true});
+  if(!ents.length){c.innerHTML='<div style="padding:20px;text-align:center;color:var(--txt2)">没有匹配动作</div>';return}
+  c.innerHTML=ents.map(([id,ex])=>{const nm=(m.type==='ch'||m.type==='td')&&ex.cn?ex.cn:ex.nm;
+  return`<div class="pi" onclick="addPk('${id}')"><div style="flex:1"><div style="font-size:14px;font-weight:600">${nm}</div><div style="font-size:11px;color:var(--txt2)">${ex.bd} · ${ex.eq}</div></div><button style="width:32px;height:32px;border-radius:50%;background:var(--ok);color:#fff;border:none;font-size:18px;flex-shrink:0">+</button></div>`}).join('');
+}
+function addPk(id){const p=ePs[eDI];if(pkT==='pos'){if(!p.pos)p.pos=[];p.pos.push(id)}else{p.ex.push(id)}cM('pickerModal');rEditList()}
+document.getElementById('pickerModal').addEventListener('click',function(e){if(e.target===this)cM('pickerModal')});
+
+// ===== PARAM EDITOR =====
+function editParam(k,i){
+  const p=ePs[eDI],id=p.ex[i],ex=E[id];if(!ex)return;
+  const nm=(cm==='evan'||cm==='luca')&&ex.cn?ex.cn:ex.nm;
+  if(!p.cP)p.cP={};const cur=p.cP[id]||gP(ex,id,null);
+  document.getElementById('paramTitle').textContent=nm;
+  document.getElementById('paramContent').innerHTML=`
+    <div class="pr"><label>组数</label><input type="number" id="pS" value="${cur.s}" inputmode="numeric"></div>
+    <div class="pr"><label>次数</label><input type="text" id="pR" value="${cur.r}"></div>
+    <div class="pr"><label>休息(秒)</label><input type="number" id="pRs" value="${cur.rs}" inputmode="numeric"></div>
+    <div style="margin-top:16px;display:flex;gap:8px"><button class="btn bs" onclick="savePar('${id}')" style="flex:1">保存</button><button class="btn bo" onclick="cM('paramModal')" style="flex:.5">取消</button></div>`;
+  oM('paramModal');
+}
+function savePar(id){const p=ePs[eDI];if(!p.cP)p.cP={};p.cP[id]={s:parseInt(document.getElementById('pS').value)||3,r:document.getElementById('pR').value||'10',rs:parseInt(document.getElementById('pRs').value)||60};cM('paramModal');rEditList()}
+document.getElementById('paramModal').addEventListener('click',function(e){if(e.target===this)cM('paramModal')});
+
+// ===== EXERCISE LIBRARY =====
+let libFilter='',quickList=[];
+function goToLib(filter){
+  const parts=filter.split(',');
+  libFilter=parts[0]||'';
+  nav('pgLib');
+}
+function rLib(){
+  updBadge();const m=gm(),c=document.getElementById('libCt');
+  // Get all body parts available to this member
+  const allEx=Object.entries(E).filter(([id,ex])=>{
+    if(m.type==='ch'&&!ex.c)return false;if(m.type==='td'&&!ex.td)return false;return true});
+  const bodies=[...new Set(allEx.map(([id,ex])=>ex.bd))];
+
+  let h='';
+  // Quick training bar
+  if(quickList.length>0){
+    h+=`<div class="cd" style="background:linear-gradient(135deg,var(--pri),var(--pri-d));color:#fff">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-weight:700">自选训练</div><div style="font-size:13px;opacity:.8">${quickList.length}个动作已选</div></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn" style="background:rgba(255,255,255,.25);color:#fff;padding:8px 16px;font-size:13px" onclick="startQuick()">开始训练</button>
+          <button class="btn" style="background:rgba(255,255,255,.15);color:#fff;padding:8px 16px;font-size:13px" onclick="quickList=[];rLib()">清空</button>
+        </div>
+      </div>
+      <div style="margin-top:8px;font-size:12px;opacity:.8">${quickList.map(id=>{const ex=E[id];return ex?((m.type==='ch'||m.type==='td')&&ex.cn?ex.cn:ex.nm):id}).join(' → ')}</div>
+    </div>`;
+  }
+
+  // Filter tabs
+  h+=`<div class="tab-bar"><div class="tab ${libFilter===''?'act':''}" onclick="libFilter='';rLib()">全部</div>`;
+  bodies.forEach(b=>{h+=`<div class="tab ${libFilter===b?'act':''}" onclick="libFilter='${b}';rLib()">${b}</div>`});
+  h+='</div>';
+
+  // Exercise list grouped by body part
+  const filtered=libFilter?allEx.filter(([id,ex])=>ex.bd===libFilter):allEx;
+  const grouped={};
+  filtered.forEach(([id,ex])=>{if(!grouped[ex.bd])grouped[ex.bd]=[];grouped[ex.bd].push([id,ex])});
+
+  Object.entries(grouped).forEach(([bd,exs])=>{
+    h+=`<div class="cd"><div class="ct">${bd}</div>`;
+    exs.forEach(([id,ex])=>{
+      const nm=(m.type==='ch'||m.type==='td')&&ex.cn?ex.cn:ex.nm;
+      const p=gP(ex,id,null);
+      const inQ=quickList.includes(id);
+      const tl=ex.t==='primary'?'核心':ex.t==='posture'?'姿态':ex.t==='fun'?'趣味':ex.t==='recovery'?'恢复':'辅助';
+      h+=`<div class="ei">
+        <div style="flex:1;cursor:pointer" onclick="showDetail('${id}')">
+          <div class="enm">${nm}</div>
+          <div class="edt">${ex.eq} · ${tl}${p.s?` · ${p.s}组×${p.r}`:''}</div>
+        </div>
+        <button style="width:36px;height:36px;border-radius:50%;border:2px solid ${inQ?'var(--err)':'var(--ok)'};background:${inQ?'#FDEDEC':'#E8F8F5'};color:${inQ?'var(--err)':'var(--ok)'};font-size:18px;cursor:pointer;flex-shrink:0" onclick="toggleQuick('${id}')">${inQ?'−':'+'}</button>
+      </div>`;
+    });
+    h+='</div>';
+  });
+
+  c.innerHTML=h;
+}
+
+function toggleQuick(id){
+  const idx=quickList.indexOf(id);
+  if(idx>=0)quickList.splice(idx,1);else quickList.push(id);
+  rLib();
+}
+
+function startQuick(){
+  if(!quickList.length)return;
+  es={el:[...quickList],ci:0,cs:1,ti:null,logs:[],st:Date.now(),pt:'自选训练',plan:{ex:quickList}};
+  nav('pgExec');rExec();
+}
+
+// ===== PROGRESS =====
+function rProg(){
+  const s=gs(),hist=(s.hist||[]).filter(h=>h.m===cm),streak=s[`${cm}_streak`]||0,c=document.getElementById('progCt');
+  const tw=hist.length,td=hist.reduce((a,h)=>a+(h.dur||0),0),ts=hist.reduce((a,h)=>a+(h.sets||0),0);
+  let h=`<div class="sg"><div class="sc"><div class="sv">${tw}</div><div class="sl">总训练次数</div></div><div class="sc"><div class="sv">${td}</div><div class="sl">总时长(分)</div></div><div class="sc"><div class="sv">${ts}</div><div class="sl">总完成组数</div></div><div class="sc"><div class="sv">${streak}</div><div class="sl">连续天数</div></div></div>`;
+  h+='<div class="cd" style="margin-top:16px"><div class="ct">最近训练</div>';
+  if(!hist.length)h+='<div style="padding:20px;text-align:center;color:var(--txt2)">还没有训练记录</div>';
+  else hist.slice(-10).reverse().forEach(r=>{h+=`<div class="ei" style="cursor:default"><div class="en" style="background:var(--ok);font-size:11px">${r.d.slice(5)}</div><div class="eif"><div class="enm">${r.t}</div><div class="edt">${r.dur}分 · ${r.ex}动作 · ${r.sets}组</div></div></div>`});
+  h+='</div>';c.innerHTML=h;
+}
+
+// ===== SETTINGS =====
+function rSet(){
+  const m=gm(),equip=['哑铃 5-90lb','可调节Bench','引体向上横杆','胸部挤压器','弹力绳','TRX','负重背心','负重颈部头套','握力器×2','跑步机','椭圆机','自行车','跳绳（普通+粗）','拳击手套+桩','Switch拳击','横叉训练器','瑜伽垫+砖','Ring Fit','蹦床（500lb）'];
+  let h=`<div class="cd"><div class="ct">当前成员</div><div class="mopt sel" onclick="showMM()"><span class="mav">${m.av}</span><div><div class="mn">${m.name}</div><div class="mg">${m.goal}</div></div></div></div>`;
+  h+='<div class="cd"><div class="ct">家庭器材</div>';
+  equip.forEach(e=>{h+=`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bdr)"><span style="font-size:14px">${e}</span><span>✅</span></div>`});
+  h+=`</div><div class="cd"><div class="ct">数据管理</div><div style="display:flex;justify-content:space-between;padding:14px 0;cursor:pointer" onclick="if(confirm('清除所有记录？')){localStorage.removeItem('ff_d');alert('已清除');rProg()}"><span style="font-size:15px;color:var(--err)">清除所有训练记录</span><span>🗑️</span></div></div>`;
+  h+=`<div style="text-align:center;padding:20px;color:var(--txt2);font-size:12px">FamilyFit v2.0<br>家庭多人健身训练 App<br>14个训练模块 · ${Object.keys(E).length}个动作</div>`;
+  document.getElementById('setCt').innerHTML=h;
+}
+
+// ===== INIT =====
+updBadge();rToday();
+</script>
+<script src="ai-app.js"></script>
+<script src="ai.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A90D9"/>
+      <stop offset="100%" style="stop-color:#3570B0"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="110" fill="url(#bg)"/>
+  <!-- Dumbbell -->
+  <rect x="140" y="220" width="40" height="72" rx="8" fill="#fff"/>
+  <rect x="332" y="220" width="40" height="72" rx="8" fill="#fff"/>
+  <rect x="175" y="240" width="162" height="32" rx="6" fill="#fff" opacity="0.9"/>
+  <!-- Heart -->
+  <path d="M256 180 C240 155 205 150 195 170 C185 190 200 215 256 245 C312 215 327 190 317 170 C307 150 272 155 256 180Z" fill="#FF6B35"/>
+  <!-- Family dots -->
+  <circle cx="210" cy="330" r="16" fill="#fff"/>
+  <circle cx="256" cy="320" r="20" fill="#fff"/>
+  <circle cx="302" cy="330" r="16" fill="#fff"/>
+  <circle cx="345" cy="340" r="12" fill="#fff" opacity="0.8"/>
+  <!-- Text -->
+  <text x="256" y="410" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="48" fill="#fff" opacity="0.95">FamilyFit</text>
+</svg>

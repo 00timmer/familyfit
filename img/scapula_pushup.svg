@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" style="background:#f8f9fa">
+  <text x="200" y="18" font-size="14" fill="#4a90d9" text-anchor="middle" font-weight="bold">肩胛俯卧撑</text>
+  <line x1="30" y1="160" x2="370" y2="160" stroke="#cbd5e0" stroke-width="2"/>
+  <!-- Phase 1: scapula retracted (sunk) -->
+  <g transform="translate(0,20)">
+    <text x="100" y="20" font-size="11" fill="#e74c3c" text-anchor="middle">肩胛内收 ↓</text>
+    <circle cx="55" cy="60" r="10" fill="#4a90d9" opacity="0.5"/>
+    <line x1="60" y1="68" x2="145" y2="78" stroke="#4a90d9" stroke-width="3" opacity="0.5"/>
+    <line x1="145" y1="78" x2="160" y2="135" stroke="#4a90d9" stroke-width="3" opacity="0.5"/>
+    <!-- Arms straight -->
+    <line x1="80" y1="72" x2="75" y2="135" stroke="#4a90d9" stroke-width="3" opacity="0.5"/>
+    <line x1="120" y1="76" x2="115" y2="135" stroke="#4a90d9" stroke-width="3" opacity="0.5"/>
+    <!-- Back dipped -->
+    <path d="M80 65 Q100 75 120 68" stroke="#e74c3c" stroke-width="2" fill="none" stroke-dasharray="3,2" opacity="0.5"/>
+  </g>
+  <!-- Arrow -->
+  <path d="M180 100 L220 100" stroke="#f39c12" stroke-width="2"/>
+  <polygon points="220,96 228,100 220,104" fill="#f39c12"/>
+  <!-- Phase 2: scapula protracted (pushed) -->
+  <g transform="translate(200,20)">
+    <text x="100" y="20" font-size="11" fill="#27ae60" text-anchor="middle">肩胛外推 ↑</text>
+    <circle cx="55" cy="55" r="10" fill="#27ae60"/>
+    <line x1="60" y1="63" x2="145" y2="72" stroke="#27ae60" stroke-width="3"/>
+    <line x1="145" y1="72" x2="160" y2="135" stroke="#27ae60" stroke-width="3"/>
+    <line x1="80" y1="66" x2="75" y2="135" stroke="#27ae60" stroke-width="3"/>
+    <line x1="120" y1="70" x2="115" y2="135" stroke="#27ae60" stroke-width="3"/>
+    <!-- Back raised -->
+    <path d="M80 58 Q100 50 120 60" stroke="#27ae60" stroke-width="2" fill="none" stroke-dasharray="3,2"/>
+  </g>
+  <text x="200" y="185" font-size="10" fill="#7f8c8d" text-anchor="middle">手臂不弯曲，只动肩胛骨 · 强化前锯肌</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" style="background:#f8f9fa">
+  <text x="200" y="18" font-size="14" fill="#4a90d9" text-anchor="middle" font-weight="bold">泡沫轴松解</text>
+  <line x1="30" y1="140" x2="370" y2="140" stroke="#cbd5e0" stroke-width="2"/>
+  <!-- Foam roller -->
+  <ellipse cx="200" cy="125" rx="25" ry="12" fill="#4a90d9" opacity="0.3" stroke="#4a90d9" stroke-width="2"/>
+  <!-- Person lying on roller -->
+  <circle cx="290" cy="80" r="12" fill="#4a90d9"/>
+  <!-- Back on roller -->
+  <line x1="280" y1="88" x2="200" y2="115" stroke="#4a90d9" stroke-width="3"/>
+  <!-- Legs bent, feet on ground -->
+  <line x1="200" y1="115" x2="160" y2="105" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="160" y1="105" x2="140" y2="140" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="200" y1="115" x2="170" y2="118" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="170" y1="118" x2="155" y2="140" stroke="#4a90d9" stroke-width="3"/>
+  <!-- Arms crossed on chest -->
+  <line x1="250" y1="100" x2="230" y2="95" stroke="#4a90d9" stroke-width="2"/>
+  <line x1="260" y1="98" x2="240" y2="105" stroke="#4a90d9" stroke-width="2"/>
+  <!-- Rolling arrow -->
+  <path d="M185 135 L215 135" stroke="#f39c12" stroke-width="2"/>
+  <polygon points="183,131 175,135 183,139" fill="#f39c12"/>
+  <polygon points="217,131 225,135 217,139" fill="#f39c12"/>
+  <text x="200" y="155" font-size="10" fill="#7f8c8d" text-anchor="middle">来回滚压目标肌群</text>
+</svg>

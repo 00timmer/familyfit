@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" style="background:#f8f9fa">
+  <text x="200" y="18" font-size="14" fill="#4a90d9" text-anchor="middle" font-weight="bold">无极桩</text>
+  <line x1="100" y1="190" x2="300" y2="190" stroke="#cbd5e0" stroke-width="2"/>
+  <!-- Body standing -->
+  <circle cx="200" cy="45" r="14" fill="#4a90d9"/>
+  <!-- Neck -->
+  <line x1="200" y1="59" x2="200" y2="68" stroke="#4a90d9" stroke-width="3"/>
+  <!-- Torso -->
+  <line x1="200" y1="68" x2="200" y2="130" stroke="#4a90d9" stroke-width="3"/>
+  <!-- Arms hanging naturally -->
+  <line x1="200" y1="80" x2="175" y2="130" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="200" y1="80" x2="225" y2="130" stroke="#4a90d9" stroke-width="3"/>
+  <!-- Legs slightly bent -->
+  <line x1="200" y1="130" x2="180" y2="165" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="180" y1="165" x2="178" y2="190" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="200" y1="130" x2="220" y2="165" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="220" y1="165" x2="222" y2="190" stroke="#4a90d9" stroke-width="3"/>
+  <!-- Annotations -->
+  <text x="260" y="48" font-size="10" fill="#27ae60">百会上领</text>
+  <path d="M245 45 L215 45" stroke="#27ae60" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="250" y="82" font-size="10" fill="#27ae60">含胸拔背</text>
+  <text x="250" y="100" font-size="10" fill="#27ae60">沉肩坠肘</text>
+  <text x="248" y="168" font-size="10" fill="#f39c12">膝微屈</text>
+  <path d="M245 165 L225 165" stroke="#f39c12" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="200" y="205" font-size="10" fill="#7f8c8d" text-anchor="middle">两脚平行与肩同宽 · 自然呼吸 · 全身放松</text>
+</svg>

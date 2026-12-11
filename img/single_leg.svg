@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 180" style="background:#f8f9fa">
+<text x="200" y="18" font-size="14" fill="#4a90d9" text-anchor="middle" font-weight="bold">单腿站立训练</text>
+<line x1="50" y1="165" x2="350" y2="165" stroke="#cbd5e0" stroke-width="2"/>
+<circle cx="200" cy="45" r="12" fill="#4a90d9"/>
+<line x1="200" y1="57" x2="200" y2="110" stroke="#4a90d9" stroke-width="3"/>
+<line x1="200" y1="75" x2="175" y2="100" stroke="#4a90d9" stroke-width="3"/>
+<line x1="200" y1="75" x2="225" y2="100" stroke="#4a90d9" stroke-width="3"/>
+<line x1="200" y1="110" x2="200" y2="165" stroke="#4a90d9" stroke-width="4"/>
+<line x1="200" y1="110" x2="225" y2="130" stroke="#4a90d9" stroke-width="3" stroke-dasharray="4,3"/>
+<text x="240" y="128" font-size="10" fill="#f39c12">抬起</text>
+<text x="200" y="178" font-size="10" fill="#7f8c8d" text-anchor="middle">注意脚尖朝前，观察膝盖是否内扣</text>
+</svg>

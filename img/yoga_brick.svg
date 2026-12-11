@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 160" style="background:#f8f9fa">
+<text x="200" y="18" font-size="14" fill="#4a90d9" text-anchor="middle" font-weight="bold">瑜伽砖骨盆矫正</text>
+<line x1="50" y1="130" x2="350" y2="130" stroke="#cbd5e0" stroke-width="2"/>
+<circle cx="280" cy="90" r="12" fill="#4a90d9"/>
+<line x1="270" y1="95" x2="150" y2="105" stroke="#4a90d9" stroke-width="3"/>
+<line x1="150" y1="105" x2="120" y2="130" stroke="#4a90d9" stroke-width="3"/>
+<line x1="150" y1="105" x2="140" y2="130" stroke="#4a90d9" stroke-width="3"/>
+<rect x="188" y="105" width="30" height="15" rx="2" fill="#f39c12" opacity="0.6"/>
+<text x="203" y="115" font-size="7" fill="#fff" text-anchor="middle">砖</text>
+<text x="203" y="145" font-size="10" fill="#f39c12" text-anchor="middle">瑜伽砖放骶骨下</text>
+<text x="200" y="158" font-size="10" fill="#7f8c8d" text-anchor="middle">仰卧放松，让重力帮助骨盆回正</text>
+</svg>

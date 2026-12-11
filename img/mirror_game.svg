@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" style="background:#f8f9fa">
+  <text x="200" y="18" font-size="14" fill="#4a90d9" text-anchor="middle" font-weight="bold">镜子游戏 🪞</text>
+  <line x1="200" y1="30" x2="200" y2="190" stroke="#cbd5e0" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="200" y="198" font-size="10" fill="#7f8c8d" text-anchor="middle">模仿对方的动作!</text>
+  <!-- Person 1 (left) -->
+  <circle cx="120" cy="55" r="14" fill="#4a90d9"/>
+  <line x1="120" y1="69" x2="120" y2="120" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="120" y1="85" x2="90" y2="65" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="120" y1="85" x2="145" y2="100" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="120" y1="120" x2="105" y2="165" stroke="#4a90d9" stroke-width="3"/>
+  <line x1="120" y1="120" x2="135" y2="165" stroke="#4a90d9" stroke-width="3"/>
+  <text x="120" y="180" font-size="10" fill="#4a90d9" text-anchor="middle">爸爸/妈妈</text>
+  <!-- Person 2 (right, mirrored) -->
+  <circle cx="280" cy="55" r="12" fill="#f39c12"/>
+  <line x1="280" y1="67" x2="280" y2="115" stroke="#f39c12" stroke-width="3"/>
+  <line x1="280" y1="82" x2="310" y2="65" stroke="#f39c12" stroke-width="3"/>
+  <line x1="280" y1="82" x2="255" y2="97" stroke="#f39c12" stroke-width="3"/>
+  <line x1="280" y1="115" x2="265" y2="155" stroke="#f39c12" stroke-width="3"/>
+  <line x1="280" y1="115" x2="295" y2="155" stroke="#f39c12" stroke-width="3"/>
+  <text x="280" y="172" font-size="10" fill="#f39c12" text-anchor="middle">宝宝</text>
+</svg>
